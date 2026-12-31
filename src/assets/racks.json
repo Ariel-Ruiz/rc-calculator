@@ -673,5 +673,41 @@
     "is_set": false,
     "set": null,
     "can_be_sold": true
+  },
+  {
+    "id": "6adf5224c8132604f17f2354",
+    "name": "Vice Rack 6",
+    "size": 6,
+    "bonus": 45,
+    "is_set": false,
+    "set": null,
+    "can_be_sold": true
+  },
+  {
+    "id": "6adf5260c8132604f17f287b",
+    "name": "Vice Rack 8",
+    "size": 8,
+    "bonus": 30,
+    "is_set": false,
+    "set": null,
+    "can_be_sold": true
+  },
+  {
+    "id": "6b0844667d1a44173d4ee2b6",
+    "name": "Jingle Rack 6",
+    "size": 6,
+    "bonus": 45,
+    "is_set": false,
+    "set": null,
+    "can_be_sold": true
+  },
+  {
+    "id": "6b0844937d1a44173d4ee31b",
+    "name": "Jingle Rack 8",
+    "size": 8,
+    "bonus": 30,
+    "is_set": false,
+    "set": null,
+    "can_be_sold": true
   }
 ]

@@ -1,8 +1,8 @@
 {
-  "multiplier": 1,
+  "multiplier": 2,
   "tasks": [
     {
-      "id": "6aba2f30b94e4ce33de87ad2",
+      "id": "6b342df51eae43e3c625f296",
       "xp_type": "number",
       "xp_reward": 500,
       "amount": 0,
@@ -20,10 +20,11 @@
         "en": "",
         "cn": ""
       },
+      "additional_data": {},
       "sort": 0
     },
     {
-      "id": "6aba2f30b94e4ce33de87ad3",
+      "id": "6b342df51eae43e3c625f297",
       "xp_type": "number",
       "xp_reward": 1000,
       "amount": 1000,
@@ -41,287 +42,171 @@
         "en": "",
         "cn": ""
       },
+      "additional_data": {
+        "balance_key": "RLT",
+        "excluded_places": [
+          "crafting_offers"
+        ]
+      },
       "sort": 2
     },
     {
-      "id": "6aba2f30b94e4ce33de87ad4",
+      "id": "6b342df51eae43e3c625f298",
       "xp_type": "number",
-      "xp_reward": 100,
-      "amount": 10000,
+      "xp_reward": 1500,
+      "amount": 0,
       "tag": {
         "color": "",
         "text": "",
         "text_color": ""
       },
-      "type": "marketplace",
+      "type": "complete_expedition",
       "title": {
-        "en": "Spend 1 RLT in Marketplace",
-        "cn": "Spend 1 RLT in Marketplace"
+        "en": "Complete any expedition",
+        "cn": "Complete any expedition"
       },
       "description": {
-        "en": "Marketplace",
-        "cn": "Marketplace"
+        "en": "",
+        "cn": ""
       },
-      "sort": 3
+      "additional_data": {},
+      "sort": 8
+    },
+    {
+      "id": "6b342df51eae43e3c625f299",
+      "xp_type": "number",
+      "xp_reward": 5000,
+      "amount": 200,
+      "tag": {
+        "color": "",
+        "text": "",
+        "text_color": ""
+      },
+      "type": "spend_any_crypto",
+      "title": {
+        "en": "Spend $1 equivalent in any crypto",
+        "cn": "Spend $1 equivalent in any crypto"
+      },
+      "description": {
+        "en": "",
+        "cn": ""
+      },
+      "additional_data": {},
+      "sort": 11
+    },
+    {
+      "id": "6b342df51eae43e3c625f29a",
+      "xp_type": "number",
+      "xp_reward": 500,
+      "amount": 2000,
+      "tag": {
+        "color": "",
+        "text": "",
+        "text_color": ""
+      },
+      "type": "crafting_offers",
+      "title": {
+        "en": "Spend 1 RLT for Crafting offer",
+        "cn": "Spend 1 RLT for Crafting offer"
+      },
+      "description": {
+        "en": "Crafting offer",
+        "cn": "Crafting offer"
+      },
+      "additional_data": {
+        "balance_key": "RLT",
+        "places": [
+          "crafting_offers"
+        ]
+      },
+      "sort": 5
     }
   ],
   "event": {
     "event": {
-      "_id": "6aba2f30b66efc121392f517",
-      "max_xp": 214074000,
-      "max_multiplier": 1000,
+      "_id": "6b342df4420c6e06b3082396",
+      "max_xp": 386371500,
+      "max_multiplier": 100000,
       "max_level": 35,
       "tag": {
-        "text": "",
-        "color": "",
-        "text_color": ""
+        "text": "50"
       },
       "progression_event_type": "default",
-      "end_date": "2026-10-02T15:00:00.000Z",
-      "last_updated": 1790586672623,
+      "end_date": "2027-01-02T15:00:00.000Z",
+      "last_updated": 1798581749005,
       "description": {
-        "en": "Grave Expectations",
-        "cn": "Grave Expectations"
+        "en": "The Final Braincell",
+        "cn": "The Final Braincell"
       },
       "title": {
-        "en": "Grave Expectations",
-        "cn": "Grave Expectations"
+        "en": "The Final Braincell",
+        "cn": "The Final Braincell"
       }
     },
     "rewards": [
       {
-        "id": "6aba2f30b94e4ce33de87ad6",
-        "item_id": "6a4bfa0e740408504dca93fa",
+        "id": "6b342df51eae43e3c625f29c",
+        "item_id": "6436c9a4547cfab9a2b08fe8",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 1,
-        "type": "mystery_box",
+        "type": "rack",
         "title": {
-          "en": "Loot Box",
-          "cn": "Loot Box"
+          "en": "Rack Title",
+          "cn": "Rack Title"
         },
         "description": {
-          "en": "Mystery Box Reward Description",
-          "cn": "Mystery Box Reward Description"
+          "en": "Rack Reward Description",
+          "cn": "Rack Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
-          "_id": "6a4bfa0e740408504dca93fa",
-          "title": {
-            "en": "Small Freon Case",
-            "cn": "",
+          "_id": "6436c9a4547cfab9a2b08fe8",
+          "capacity": 6,
+          "name": {
+            "en": "Hasher Rack 6",
+            "cn": "Hasher Rack 6",
             "es": "",
             "pt": ""
           },
-          "items": [
-            {
-              "type": "FREON",
-              "amount": 15000000000,
-              "sort": 0,
-              "item_info": null,
-              "base_color_hex": "ffdc00"
-            },
-            {
-              "type": "FREON",
-              "amount": 7500000000,
-              "sort": 1,
-              "item_info": null,
-              "base_color_hex": "ffdc00"
-            },
-            {
-              "type": "FREON",
-              "amount": 5000000000,
-              "sort": 2,
-              "item_info": null,
-              "base_color_hex": "ffdc00"
-            },
-            {
-              "type": "FREON",
-              "amount": 2500000000,
-              "sort": 3,
-              "item_info": null,
-              "base_color_hex": "ffdc00"
-            },
-            {
-              "type": "FREON",
-              "amount": 1500000000,
-              "sort": 4,
-              "item_info": null,
-              "base_color_hex": "ff2fd1"
-            },
-            {
-              "type": "FREON",
-              "amount": 1250000000,
-              "sort": 5,
-              "item_info": null,
-              "base_color_hex": "ff2fd1"
-            },
-            {
-              "type": "FREON",
-              "amount": 1000000000,
-              "sort": 6,
-              "item_info": null,
-              "base_color_hex": "ff2fd1"
-            },
-            {
-              "type": "FREON",
-              "amount": 900000000,
-              "sort": 7,
-              "item_info": null,
-              "base_color_hex": "ff2fd1"
-            },
-            {
-              "type": "FREON",
-              "amount": 750000000,
-              "sort": 8,
-              "item_info": null,
-              "base_color_hex": "03e1e4"
-            },
-            {
-              "type": "FREON",
-              "amount": 700000000,
-              "sort": 9,
-              "item_info": null,
-              "base_color_hex": "03e1e4"
-            },
-            {
-              "type": "FREON",
-              "amount": 650000000,
-              "sort": 10,
-              "item_info": null,
-              "base_color_hex": "03e1e4"
-            },
-            {
-              "type": "FREON",
-              "amount": 600000000,
-              "sort": 11,
-              "item_info": null,
-              "base_color_hex": "03e1e4"
-            },
-            {
-              "type": "FREON",
-              "amount": 500000000,
-              "sort": 12,
-              "item_info": null,
-              "base_color_hex": "2bd600"
-            },
-            {
-              "type": "FREON",
-              "amount": 450000000,
-              "sort": 13,
-              "item_info": null,
-              "base_color_hex": "2bd600"
-            },
-            {
-              "type": "FREON",
-              "amount": 400000000,
-              "sort": 14,
-              "item_info": null,
-              "base_color_hex": "2bd600"
-            },
-            {
-              "type": "FREON",
-              "amount": 350000000,
-              "sort": 15,
-              "item_info": null,
-              "base_color_hex": "2bd600"
-            },
-            {
-              "type": "FREON",
-              "amount": 300000000,
-              "sort": 16,
-              "item_info": null,
-              "base_color_hex": "dddddd"
-            },
-            {
-              "type": "FREON",
-              "amount": 275000000,
-              "sort": 17,
-              "item_info": null,
-              "base_color_hex": "dddddd"
-            },
-            {
-              "type": "FREON",
-              "amount": 250000000,
-              "sort": 18,
-              "item_info": null,
-              "base_color_hex": "dddddd"
-            },
-            {
-              "type": "FREON",
-              "amount": 200000000,
-              "sort": 19,
-              "item_info": null,
-              "base_color_hex": "dddddd"
-            }
-          ],
-          "media": {
-            "box_url": "static/img/mystery_boxes/6a4bfa0e740408504dca93fa/box_img_2e3c0f57-06a9-4a4d-8e6d-5e8ad209cc42.png",
-            "cover_url": "static/img/mystery_boxes/6a4bfa0e740408504dca93fa/cover_img_ad3a86d6-ebf5-4f56-9835-6c84e6d3c853.png",
-            "box_image_url": "static/img/mystery_boxes/6a4bfa0e740408504dca93fa/box_img_url_2124add0-6ef5-4d44-9b34-3cef42d93399.png"
-          }
-        }
-      },
-      {
-        "id": "6aba2f30b94e4ce33de87ad8",
-        "item_id": "668fe2fb7643815232eb3ef7",
-        "amount": 1,
-        "currency": "",
-        "ttl_time": 0,
-        "required_level": 2,
-        "type": "miner",
-        "title": {
-          "en": "Miner Reward",
-          "cn": "Miner Reward"
-        },
-        "description": {
-          "en": "Miner Reward Description",
-          "cn": "Miner Reward Description"
-        },
-        "range_count": {
-          "min": 1,
-          "max": 0
-        },
-        "item": {
-          "_id": "668fe2fb7643815232eb3ef7",
-          "power": 200000,
-          "width": 2,
-          "name": {
-            "en": "Hamgardener",
-            "cn": "Hamgardener",
-            "es": "Hamgardener",
-            "pt": "Hamgardener"
-          },
           "description": {
-            "en": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "cn": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "es": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "pt": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature."
+            "en": "Hasher Rack may look fragile, but it will hold your miners with ease, try it! Pure aesthetics.",
+            "cn": "Hasher Rack may look fragile, but it will hold your miners with ease, try it! Pure aesthetics.",
+            "es": "",
+            "pt": ""
           },
-          "created_by_title": {
-            "link": "",
-            "text": ""
-          },
-          "level": 0,
-          "type": "basic",
-          "filename": "hamgardener",
-          "frames_data": {
-            "frame_width": 116,
-            "frame_height": 50,
-            "frames_count": 4
-          },
-          "is_can_be_sold_on_mp": false,
-          "bonus": 0,
+          "is_can_be_sold_on_mp": true,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87ada",
-        "item_id": "6436d817547cfab9a2195c0c",
+        "id": "6b342df51eae43e3c625f29e",
+        "item_id": null,
+        "amount": 30000000,
+        "currency": "RST",
+        "ttl_time": 0,
+        "required_level": 2,
+        "type": "money",
+        "title": {
+          "en": "Money Title",
+          "cn": "Money Title"
+        },
+        "description": {
+          "en": "Money Reward Description",
+          "cn": "Money Reward Description"
+        },
+        "range_count": {
+          "min": 1,
+          "max": 0
+        }
+      },
+      {
+        "id": "6b342df51eae43e3c625f2a0",
+        "item_id": "6a97d2b8d8c4c4f046a7538f",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -340,20 +225,20 @@
           "max": 0
         },
         "item": {
-          "_id": "6436d817547cfab9a2195c0c",
-          "power": 612000,
+          "_id": "6a97d2b8d8c4c4f046a7538f",
+          "power": 90000000,
           "width": 2,
           "name": {
-            "en": "Power Patriot",
-            "cn": "Power Patriot",
-            "es": "Power Patriot",
-            "pt": "Power Patriot"
+            "en": "Odd Boost",
+            "cn": "Odd Boost",
+            "es": "Odd Boost",
+            "pt": "Odd Boost"
           },
           "description": {
-            "en": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "cn": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "es": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "pt": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita"
+            "en": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "cn": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "es": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "pt": "Strange signal, weird energy, and somehow exactly the boost you needed."
           },
           "created_by_title": {
             "link": "",
@@ -361,73 +246,59 @@
           },
           "level": 0,
           "type": "basic",
-          "filename": "power_patriot",
+          "filename": "odd_boost",
           "frames_data": {
             "frame_width": 116,
             "frame_height": 50,
             "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 300,
+          "bonus": 250,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87adc",
-        "item_id": "668fe2fb7643815232eb3ef7",
-        "amount": 1,
+        "id": "6b342df51eae43e3c625f2a2",
+        "item_id": "61b3606767433d2dc58913a9",
+        "amount": 15,
         "currency": "",
         "ttl_time": 0,
         "required_level": 4,
-        "type": "miner",
+        "type": "mutation_component",
         "title": {
-          "en": "Miner Reward",
-          "cn": "Miner Reward"
+          "en": "Component Title",
+          "cn": "Component Title"
         },
         "description": {
-          "en": "Miner Reward Description",
-          "cn": "Miner Reward Description"
+          "en": "Component Reward Description",
+          "cn": "Component Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
-          "_id": "668fe2fb7643815232eb3ef7",
-          "power": 200000,
-          "width": 2,
+          "_id": "61b3606767433d2dc58913a9",
           "name": {
-            "en": "Hamgardener",
-            "cn": "Hamgardener",
-            "es": "Hamgardener",
-            "pt": "Hamgardener"
+            "en": "Common Hashboard",
+            "cn": "Common Hashboard"
           },
-          "description": {
-            "en": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "cn": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "es": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "pt": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature."
+          "mutation_components_rarity_groups_id": "619627a267433d2dc5355efb",
+          "rarity_group": {
+            "_id": "619627a267433d2dc5355efb",
+            "title": {
+              "en": "Common",
+              "cn": "Common"
+            },
+            "base_color_hex": "dddddd",
+            "sort": 0
           },
-          "created_by_title": {
-            "link": "",
-            "text": ""
-          },
-          "level": 0,
-          "type": "basic",
-          "filename": "hamgardener",
-          "frames_data": {
-            "frame_width": 116,
-            "frame_height": 50,
-            "frames_count": 4
-          },
-          "is_can_be_sold_on_mp": false,
-          "bonus": 0,
-          "is_in_set": false
+          "rarity_color_hex": "dddddd"
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87ade",
-        "item_id": "6436d817547cfab9a2195c0c",
+        "id": "6b342df51eae43e3c625f2a4",
+        "item_id": "68839c6e1560d1f293c78e5c",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -446,20 +317,20 @@
           "max": 0
         },
         "item": {
-          "_id": "6436d817547cfab9a2195c0c",
-          "power": 612000,
+          "_id": "68839c6e1560d1f293c78e5c",
+          "power": 28000000,
           "width": 2,
           "name": {
-            "en": "Power Patriot",
-            "cn": "Power Patriot",
-            "es": "Power Patriot",
-            "pt": "Power Patriot"
+            "en": "Grand Crypto Canyon",
+            "cn": "Grand Crypto Canyon",
+            "es": "Grand Crypto Canyon",
+            "pt": "Grand Crypto Canyon"
           },
           "description": {
-            "en": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "cn": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "es": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "pt": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita"
+            "en": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "cn": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "es": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "pt": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep."
           },
           "created_by_title": {
             "link": "",
@@ -467,20 +338,20 @@
           },
           "level": 0,
           "type": "basic",
-          "filename": "power_patriot",
+          "filename": "grand_crypto_canyon",
           "frames_data": {
             "frame_width": 116,
             "frame_height": 50,
             "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 300,
+          "bonus": 1100,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87ae0",
-        "item_id": "6aaaaf08d22bc3a874f7b065",
+        "id": "6b342df51eae43e3c625f2a6",
+        "item_id": "67d1c54536daea2ef871b292",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -500,27 +371,28 @@
         },
         "item": {
           "media": {
-            "preview_url": "static/img/market/utility_items/lunch_box.png"
+            "small_icon_url": "",
+            "preview_url": "static/img/market/utility_items/67d1c54536daea2ef871b292.gif"
           },
-          "_id": "6aaaaf08d22bc3a874f7b065",
+          "_id": "67d1c54536daea2ef871b292",
           "name": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
+            "en": "Speed Up Item",
+            "cn": "Speed Up Item",
+            "es": "Speed Up Item",
+            "pt": "Speed Up Item"
           },
           "description": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
+            "en": "Ticket for speed up expedition",
+            "cn": "Ticket for speed up expedition",
+            "es": "Ticket for speed up expedition",
+            "pt": "Ticket for speed up expedition"
           },
-          "type": "lunch_box"
+          "type": "expedition_speed_up"
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87ae2",
-        "item_id": "668fe2fb7643815232eb3efa",
+        "id": "6b342df51eae43e3c625f2a8",
+        "item_id": "6a97d2b8d8c4c4f046a7538f",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -539,96 +411,45 @@
           "max": 0
         },
         "item": {
-          "_id": "668fe2fb7643815232eb3efa",
-          "power": 525000,
+          "_id": "6a97d2b8d8c4c4f046a7538f",
+          "power": 90000000,
           "width": 2,
           "name": {
-            "en": "Hamgardener",
-            "cn": "Hamgardener",
-            "es": "Hamgardener",
-            "pt": "Hamgardener"
+            "en": "Odd Boost",
+            "cn": "Odd Boost",
+            "es": "Odd Boost",
+            "pt": "Odd Boost"
           },
           "description": {
-            "en": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "cn": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "es": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "pt": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature."
+            "en": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "cn": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "es": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "pt": "Strange signal, weird energy, and somehow exactly the boost you needed."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 1,
-          "type": "merge",
-          "filename": "hamgardener",
+          "level": 0,
+          "type": "basic",
+          "filename": "odd_boost",
           "frames_data": {
             "frame_width": 116,
-            "frame_height": 50
+            "frame_height": 50,
+            "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 40,
+          "bonus": 250,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87ae4",
-        "item_id": "668fe2fb7643815232eb3f00",
+        "id": "6b342df51eae43e3c625f2aa",
+        "item_id": "68306581e2da6536108ec0b8",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 8,
-        "type": "miner",
-        "title": {
-          "en": "Miner Reward",
-          "cn": "Miner Reward"
-        },
-        "description": {
-          "en": "Miner Reward Description",
-          "cn": "Miner Reward Description"
-        },
-        "range_count": {
-          "min": 1,
-          "max": 0
-        },
-        "item": {
-          "_id": "668fe2fb7643815232eb3f00",
-          "power": 1378125,
-          "width": 2,
-          "name": {
-            "en": "Hamgardener",
-            "cn": "Hamgardener",
-            "es": "Hamgardener",
-            "pt": "Hamgardener"
-          },
-          "description": {
-            "en": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "cn": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "es": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "pt": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature."
-          },
-          "created_by_title": {
-            "link": "",
-            "text": ""
-          },
-          "level": 2,
-          "type": "merge",
-          "filename": "hamgardener",
-          "frames_data": {
-            "frame_width": 116,
-            "frame_height": 50
-          },
-          "is_can_be_sold_on_mp": false,
-          "bonus": 96,
-          "is_in_set": false
-        }
-      },
-      {
-        "id": "6aba2f30b94e4ce33de87ae6",
-        "item_id": "6aaaaf08d22bc3a874f7b065",
-        "amount": 1,
-        "currency": "",
-        "ttl_time": 0,
-        "required_level": 9,
         "type": "utility_item",
         "title": {
           "en": "Utility Item",
@@ -644,183 +465,228 @@
         },
         "item": {
           "media": {
-            "preview_url": "static/img/market/utility_items/lunch_box.png"
+            "small_icon_url": "",
+            "preview_url": "static/img/market/utility_items/68306581e2da6536108ec0b8.gif?v=1748874570574"
           },
-          "_id": "6aaaaf08d22bc3a874f7b065",
+          "_id": "68306581e2da6536108ec0b8",
           "name": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
+            "en": "3h Booster",
+            "cn": "3h Booster",
+            "es": "3h Booster",
+            "pt": "3h Booster"
           },
           "description": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
+            "en": "Booster will increase your basic power from minigames for 3 hours.",
+            "cn": "Booster will increase your basic power from minigames for 3 hours.",
+            "es": "Booster will increase your basic power from minigames for 3 hours.",
+            "pt": "Booster will increase your basic power from minigames for 3 hours."
           },
-          "type": "lunch_box"
+          "type": "game_booster"
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87ae8",
-        "item_id": "6437cda7e3a75846582179ab",
+        "id": "6b342df51eae43e3c625f2ac",
+        "item_id": "68839c6e1560d1f293c78e5c",
+        "amount": 1,
+        "currency": "",
+        "ttl_time": 0,
+        "required_level": 9,
+        "type": "miner",
+        "title": {
+          "en": "Miner Reward",
+          "cn": "Miner Reward"
+        },
+        "description": {
+          "en": "Miner Reward Description",
+          "cn": "Miner Reward Description"
+        },
+        "range_count": {
+          "min": 1,
+          "max": 0
+        },
+        "item": {
+          "_id": "68839c6e1560d1f293c78e5c",
+          "power": 28000000,
+          "width": 2,
+          "name": {
+            "en": "Grand Crypto Canyon",
+            "cn": "Grand Crypto Canyon",
+            "es": "Grand Crypto Canyon",
+            "pt": "Grand Crypto Canyon"
+          },
+          "description": {
+            "en": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "cn": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "es": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "pt": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep."
+          },
+          "created_by_title": {
+            "link": "",
+            "text": ""
+          },
+          "level": 0,
+          "type": "basic",
+          "filename": "grand_crypto_canyon",
+          "frames_data": {
+            "frame_width": 116,
+            "frame_height": 50,
+            "frames_count": 4
+          },
+          "is_can_be_sold_on_mp": false,
+          "bonus": 1100,
+          "is_in_set": false
+        }
+      },
+      {
+        "id": "6b342df51eae43e3c625f2ae",
+        "item_id": "6ad77a18fb15cf8b9551cbfc",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 10,
-        "type": "miner",
+        "type": "utility_item",
         "title": {
-          "en": "Miner Reward",
-          "cn": "Miner Reward"
+          "en": "Utility Item",
+          "cn": "Utility Item"
         },
         "description": {
-          "en": "Miner Reward Description",
-          "cn": "Miner Reward Description"
+          "en": "Utility Reward Description",
+          "cn": "Utility Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
-          "_id": "6437cda7e3a75846582179ab",
-          "power": 4217115,
-          "width": 2,
+          "media": {
+            "preview_url": "static/img/market/utility_items/6ad77a18fb15cf8b9551cbfc.gif",
+            "small_icon_url": ""
+          },
+          "_id": "6ad77a18fb15cf8b9551cbfc",
           "name": {
-            "en": "Power Patriot",
-            "cn": "Power Patriot",
-            "es": "Power Patriot",
-            "pt": "Power Patriot"
+            "en": "Skip Rest Item",
+            "cn": "Skip Rest Item",
+            "es": "Skip Rest Item",
+            "pt": "Skip Rest Item"
           },
           "description": {
-            "en": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "cn": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "es": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "pt": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita"
+            "en": "Use this item to reduce your hamster's rest time!",
+            "cn": "Use this item to reduce your hamster's rest time!",
+            "es": "Use this item to reduce your hamster's rest time!",
+            "pt": "Use this item to reduce your hamster's rest time!"
           },
-          "created_by_title": {
-            "link": "",
-            "text": ""
-          },
-          "level": 2,
-          "type": "merge",
-          "filename": "power_patriot",
-          "frames_data": {
-            "frame_width": 116,
-            "frame_height": 50
-          },
-          "is_can_be_sold_on_mp": false,
-          "bonus": 491,
-          "is_in_set": false
+          "type": "rest_speed_up"
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87aea",
-        "item_id": "692d88ec1eb679c1eace6657",
+        "id": "6b342df51eae43e3c625f2b0",
+        "item_id": "69b1520c5fd2124c0bf7cebc",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 11,
-        "type": "miner",
+        "type": "mystery_box",
         "title": {
-          "en": "Miner Reward",
-          "cn": "Miner Reward"
+          "en": "Loot Box",
+          "cn": "Loot Box"
         },
         "description": {
-          "en": "Miner Reward Description",
-          "cn": "Miner Reward Description"
+          "en": "Mystery Box Reward Description",
+          "cn": "Mystery Box Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
-          "_id": "692d88ec1eb679c1eace6657",
-          "power": 12000000,
-          "width": 1,
-          "name": {
-            "en": "Neon Bytewave",
-            "cn": "Neon Bytewave",
-            "es": "Neon Bytewave",
-            "pt": "Neon Bytewave"
+          "_id": "69b1520c5fd2124c0bf7cebc",
+          "title": {
+            "en": "Common Hashboards Case",
+            "cn": "",
+            "es": "",
+            "pt": ""
           },
-          "description": {
-            "en": "Glows like an 80s sunset on a cracked CRT.",
-            "cn": "Glows like an 80s sunset on a cracked CRT.",
-            "es": "Glows like an 80s sunset on a cracked CRT.",
-            "pt": "Glows like an 80s sunset on a cracked CRT."
-          },
-          "created_by_title": {
-            "link": "",
-            "text": ""
-          },
-          "level": 2,
-          "type": "merge",
-          "filename": "neon_bytewave",
-          "frames_data": {
-            "frame_width": 58,
-            "frame_height": 40
-          },
-          "is_can_be_sold_on_mp": false,
-          "bonus": 500,
-          "is_in_set": false
+          "items": [
+            {
+              "type": "mutation_component",
+              "amount": 600,
+              "sort": 0,
+              "item_info": {
+                "name": {
+                  "en": "Common Hashboard",
+                  "cn": "Common Hashboard"
+                }
+              },
+              "base_color_hex": "ffdc00"
+            },
+            {
+              "type": "mutation_component",
+              "amount": 300,
+              "sort": 1,
+              "item_info": {
+                "name": {
+                  "en": "Common Hashboard",
+                  "cn": "Common Hashboard"
+                }
+              },
+              "base_color_hex": "ff2fd1"
+            },
+            {
+              "type": "mutation_component",
+              "amount": 225,
+              "sort": 2,
+              "item_info": {
+                "name": {
+                  "en": "Common Hashboard",
+                  "cn": "Common Hashboard"
+                }
+              },
+              "base_color_hex": "03e1e4"
+            },
+            {
+              "type": "mutation_component",
+              "amount": 175,
+              "sort": 3,
+              "item_info": {
+                "name": {
+                  "en": "Common Hashboard",
+                  "cn": "Common Hashboard"
+                }
+              },
+              "base_color_hex": "dddddd"
+            }
+          ],
+          "media": {
+            "box_url": "static/img/mystery_boxes/69b1520c5fd2124c0bf7cebc/box_img_5c173a73-dfb0-4290-8e6a-507d7d373ef5.png",
+            "cover_url": "static/img/mystery_boxes/69b1520c5fd2124c0bf7cebc/cover_img_47cb62b7-1123-45b5-8824-9281b8cf3ee5.png",
+            "box_image_url": "static/img/mystery_boxes/69b1520c5fd2124c0bf7cebc/box_img_url_1116df97-ed73-4baf-a0d8-76a9cb7cf588.png"
+          }
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87aec",
-        "item_id": "668fe2fb7643815232eb3f06",
-        "amount": 1,
-        "currency": "",
+        "id": "6b342df51eae43e3c625f2b2",
+        "item_id": null,
+        "amount": 50000000,
+        "currency": "RST",
         "ttl_time": 0,
         "required_level": 12,
-        "type": "miner",
+        "type": "money",
         "title": {
-          "en": "Miner Reward",
-          "cn": "Miner Reward"
+          "en": "Money Title",
+          "cn": "Money Title"
         },
         "description": {
-          "en": "Miner Reward Description",
-          "cn": "Miner Reward Description"
+          "en": "Money Reward Description",
+          "cn": "Money Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
-        },
-        "item": {
-          "_id": "668fe2fb7643815232eb3f06",
-          "power": 3617670,
-          "width": 2,
-          "name": {
-            "en": "Hamgardener",
-            "cn": "Hamgardener",
-            "es": "Hamgardener",
-            "pt": "Hamgardener"
-          },
-          "description": {
-            "en": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "cn": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "es": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "pt": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature."
-          },
-          "created_by_title": {
-            "link": "",
-            "text": ""
-          },
-          "level": 3,
-          "type": "merge",
-          "filename": "hamgardener",
-          "frames_data": {
-            "frame_width": 116,
-            "frame_height": 50
-          },
-          "is_can_be_sold_on_mp": false,
-          "bonus": 174,
-          "is_in_set": false
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87aee",
-        "item_id": "692d88ec1eb679c1eace6651",
+        "id": "6b342df51eae43e3c625f2b4",
+        "item_id": "68839c6e1560d1f293c78e5f",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -839,20 +705,20 @@
           "max": 0
         },
         "item": {
-          "_id": "692d88ec1eb679c1eace6651",
-          "power": 4500000,
-          "width": 1,
+          "_id": "68839c6e1560d1f293c78e5f",
+          "power": 100000000,
+          "width": 2,
           "name": {
-            "en": "Neon Bytewave",
-            "cn": "Neon Bytewave",
-            "es": "Neon Bytewave",
-            "pt": "Neon Bytewave"
+            "en": "Grand Crypto Canyon",
+            "cn": "Grand Crypto Canyon",
+            "es": "Grand Crypto Canyon",
+            "pt": "Grand Crypto Canyon"
           },
           "description": {
-            "en": "Glows like an 80s sunset on a cracked CRT.",
-            "cn": "Glows like an 80s sunset on a cracked CRT.",
-            "es": "Glows like an 80s sunset on a cracked CRT.",
-            "pt": "Glows like an 80s sunset on a cracked CRT."
+            "en": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "cn": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "es": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "pt": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep."
           },
           "created_by_title": {
             "link": "",
@@ -860,19 +726,19 @@
           },
           "level": 1,
           "type": "merge",
-          "filename": "neon_bytewave",
+          "filename": "grand_crypto_canyon",
           "frames_data": {
-            "frame_width": 58,
-            "frame_height": 40
+            "frame_width": 116,
+            "frame_height": 50
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 200,
+          "bonus": 2200,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87af0",
-        "item_id": "668fe2fb7643815232eb3f0c",
+        "id": "6b342df51eae43e3c625f2b6",
+        "item_id": "6a633ef8e95dfedc67ca95b8",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -891,40 +757,41 @@
           "max": 0
         },
         "item": {
-          "_id": "668fe2fb7643815232eb3f0c",
-          "power": 9496410,
-          "width": 2,
+          "_id": "6a633ef8e95dfedc67ca95b8",
+          "power": 450000000,
+          "width": 1,
           "name": {
-            "en": "Hamgardener",
-            "cn": "Hamgardener",
-            "es": "Hamgardener",
-            "pt": "Hamgardener"
+            "en": "False Horizon",
+            "cn": "False Horizon",
+            "es": "False Horizon",
+            "pt": "False Horizon"
           },
           "description": {
-            "en": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "cn": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "es": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature.",
-            "pt": "The Hamgardener miner showcases a hamster carefully tending to its plants. This miner, focused on sustainability and ecology, boosts your farm’s efficiency, ensuring a rich crypto harvest thanks to its dedication and care for nature."
+            "en": "Every promising route leads somewhere. Just not where the map says.",
+            "cn": "Every promising route leads somewhere. Just not where the map says.",
+            "es": "Every promising route leads somewhere. Just not where the map says.",
+            "pt": "Every promising route leads somewhere. Just not where the map says."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 4,
-          "type": "merge",
-          "filename": "hamgardener",
+          "level": 0,
+          "type": "basic",
+          "filename": "false_horizon",
           "frames_data": {
-            "frame_width": 116,
-            "frame_height": 50
+            "frame_width": 58,
+            "frame_height": 40,
+            "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 284,
+          "bonus": 800,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87af2",
-        "item_id": "6437cda9e3a75846582179c7",
+        "id": "6b342df51eae43e3c625f2b8",
+        "item_id": "68839c6e1560d1f293c78e65",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -943,40 +810,40 @@
           "max": 0
         },
         "item": {
-          "_id": "6437cda9e3a75846582179c7",
-          "power": 29058645,
+          "_id": "68839c6e1560d1f293c78e65",
+          "power": 262500000,
           "width": 2,
           "name": {
-            "en": "Power Patriot",
-            "cn": "Power Patriot",
-            "es": "Power Patriot",
-            "pt": "Power Patriot"
+            "en": "Grand Crypto Canyon",
+            "cn": "Grand Crypto Canyon",
+            "es": "Grand Crypto Canyon",
+            "pt": "Grand Crypto Canyon"
           },
           "description": {
-            "en": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "cn": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "es": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita",
-            "pt": "With a strength and endurance that rivals even Superman, Power Patriot is the ultimate choice for serious miners! Created by Asmita"
+            "en": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "cn": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "es": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "pt": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 4,
+          "level": 2,
           "type": "merge",
-          "filename": "power_patriot",
+          "filename": "grand_crypto_canyon",
           "frames_data": {
             "frame_width": 116,
             "frame_height": 50
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 767,
+          "bonus": 3300,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f30b94e4ce33de87af4",
-        "item_id": "692d88ec1eb679c1eace664e",
+        "id": "6b342df51eae43e3c625f2ba",
+        "item_id": "6a97d2b8d8c4c4f046a75393",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -995,41 +862,40 @@
           "max": 0
         },
         "item": {
-          "_id": "692d88ec1eb679c1eace664e",
-          "power": 1800000,
-          "width": 1,
+          "_id": "6a97d2b8d8c4c4f046a75393",
+          "power": 135000000,
+          "width": 2,
           "name": {
-            "en": "Neon Bytewave",
-            "cn": "Neon Bytewave",
-            "es": "Neon Bytewave",
-            "pt": "Neon Bytewave"
+            "en": "Odd Boost",
+            "cn": "Odd Boost",
+            "es": "Odd Boost",
+            "pt": "Odd Boost"
           },
           "description": {
-            "en": "Glows like an 80s sunset on a cracked CRT.",
-            "cn": "Glows like an 80s sunset on a cracked CRT.",
-            "es": "Glows like an 80s sunset on a cracked CRT.",
-            "pt": "Glows like an 80s sunset on a cracked CRT."
+            "en": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "cn": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "es": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "pt": "Strange signal, weird energy, and somehow exactly the boost you needed."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 0,
-          "type": "basic",
-          "filename": "neon_bytewave",
+          "level": 1,
+          "type": "merge",
+          "filename": "odd_boost",
           "frames_data": {
-            "frame_width": 58,
-            "frame_height": 40,
-            "frames_count": 4
+            "frame_width": 116,
+            "frame_height": 50
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 100,
+          "bonus": 700,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87af6",
-        "item_id": "692d88ec1eb679c1eace6657",
+        "id": "6b342df51eae43e3c625f2bc",
+        "item_id": "6a633ef8e95dfedc67ca95b8",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1048,80 +914,94 @@
           "max": 0
         },
         "item": {
-          "_id": "692d88ec1eb679c1eace6657",
-          "power": 12000000,
+          "_id": "6a633ef8e95dfedc67ca95b8",
+          "power": 450000000,
           "width": 1,
           "name": {
-            "en": "Neon Bytewave",
-            "cn": "Neon Bytewave",
-            "es": "Neon Bytewave",
-            "pt": "Neon Bytewave"
+            "en": "False Horizon",
+            "cn": "False Horizon",
+            "es": "False Horizon",
+            "pt": "False Horizon"
           },
           "description": {
-            "en": "Glows like an 80s sunset on a cracked CRT.",
-            "cn": "Glows like an 80s sunset on a cracked CRT.",
-            "es": "Glows like an 80s sunset on a cracked CRT.",
-            "pt": "Glows like an 80s sunset on a cracked CRT."
+            "en": "Every promising route leads somewhere. Just not where the map says.",
+            "cn": "Every promising route leads somewhere. Just not where the map says.",
+            "es": "Every promising route leads somewhere. Just not where the map says.",
+            "pt": "Every promising route leads somewhere. Just not where the map says."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 2,
-          "type": "merge",
-          "filename": "neon_bytewave",
+          "level": 0,
+          "type": "basic",
+          "filename": "false_horizon",
           "frames_data": {
             "frame_width": 58,
-            "frame_height": 40
+            "frame_height": 40,
+            "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 500,
+          "bonus": 800,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87af8",
-        "item_id": "6aaaaf08d22bc3a874f7b065",
+        "id": "6b342df51eae43e3c625f2be",
+        "item_id": "6b325497420c6e06b3024f19",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 18,
-        "type": "utility_item",
+        "type": "miner",
         "title": {
-          "en": "Utility Item",
-          "cn": "Utility Item"
+          "en": "Miner Reward",
+          "cn": "Miner Reward"
         },
         "description": {
-          "en": "Utility Reward Description",
-          "cn": "Utility Reward Description"
+          "en": "Miner Reward Description",
+          "cn": "Miner Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
-          "media": {
-            "preview_url": "static/img/market/utility_items/lunch_box.png"
-          },
-          "_id": "6aaaaf08d22bc3a874f7b065",
+          "_id": "6b325497420c6e06b3024f19",
+          "power": 2500000000,
+          "width": 2,
           "name": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
+            "en": "Everywhere",
+            "cn": "Everywhere",
+            "es": "Everywhere",
+            "pt": "Everywhere"
           },
           "description": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
+            "en": "One portal, endless destinations, and absolutely no idea where you'll end up.",
+            "cn": "One portal, endless destinations, and absolutely no idea where you'll end up.",
+            "es": "One portal, endless destinations, and absolutely no idea where you'll end up.",
+            "pt": "One portal, endless destinations, and absolutely no idea where you'll end up."
           },
-          "type": "lunch_box"
+          "created_by_title": {
+            "link": "",
+            "text": ""
+          },
+          "level": 0,
+          "type": "basic",
+          "filename": "everywhere",
+          "frames_data": {
+            "frame_width": 116,
+            "frame_height": 50,
+            "frames_count": 4
+          },
+          "is_can_be_sold_on_mp": false,
+          "bonus": 100,
+          "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87afa",
-        "item_id": "6aba2260b66efc121392430e",
+        "id": "6b342df51eae43e3c625f2c0",
+        "item_id": "6a97d2b8d8c4c4f046a7539a",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1140,76 +1020,92 @@
           "max": 0
         },
         "item": {
-          "_id": "6aba2260b66efc121392430e",
-          "power": 115000000,
+          "_id": "6a97d2b8d8c4c4f046a7539a",
+          "power": 350000000,
           "width": 2,
           "name": {
-            "en": "Eternal Sleeper",
-            "cn": "Eternal Sleeper",
-            "es": "Eternal Sleeper",
-            "pt": "Eternal Sleeper"
+            "en": "Odd Boost",
+            "cn": "Odd Boost",
+            "es": "Odd Boost",
+            "pt": "Odd Boost"
           },
           "description": {
-            "en": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "cn": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "es": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "pt": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under."
+            "en": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "cn": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "es": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "pt": "Strange signal, weird energy, and somehow exactly the boost you needed."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 0,
-          "type": "basic",
-          "filename": "eternal_sleeper",
+          "level": 2,
+          "type": "merge",
+          "filename": "odd_boost",
           "frames_data": {
             "frame_width": 116,
-            "frame_height": 50,
-            "frames_count": 4
+            "frame_height": 50
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 600,
+          "bonus": 1500,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87afc",
-        "item_id": "6752f0a50b2ea70a05bc1c5b",
+        "id": "6b342df51eae43e3c625f2c2",
+        "item_id": "68839c6e1560d1f293c78e6b",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 20,
-        "type": "rack",
+        "type": "miner",
         "title": {
-          "en": "Rack Title",
-          "cn": "Rack Title"
+          "en": "Miner Reward",
+          "cn": "Miner Reward"
         },
         "description": {
-          "en": "Rack Reward Description",
-          "cn": "Rack Reward Description"
+          "en": "Miner Reward Description",
+          "cn": "Miner Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
+          "_id": "68839c6e1560d1f293c78e6b",
+          "power": 689100000,
+          "width": 2,
           "name": {
-            "en": "Stellar Rack 8",
-            "cn": "Stellar Rack 8"
+            "en": "Grand Crypto Canyon",
+            "cn": "Grand Crypto Canyon",
+            "es": "Grand Crypto Canyon",
+            "pt": "Grand Crypto Canyon"
           },
           "description": {
-            "en": "Light up your mining space! Adorned with cosmic cheer and holiday vibes.",
-            "cn": "Light up your mining space! Adorned with cosmic cheer and holiday vibes."
+            "en": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "cn": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "es": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "pt": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep."
           },
-          "_id": "6752f0a50b2ea70a05bc1c5b",
-          "capacity": 8,
-          "is_can_be_sold_on_mp": true,
+          "created_by_title": {
+            "link": "",
+            "text": ""
+          },
+          "level": 3,
+          "type": "merge",
+          "filename": "grand_crypto_canyon",
+          "frames_data": {
+            "frame_width": 116,
+            "frame_height": 50
+          },
+          "is_can_be_sold_on_mp": false,
+          "bonus": 4400,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87afe",
-        "item_id": "692d88ec1eb679c1eace665d",
+        "id": "6b342df51eae43e3c625f2c4",
+        "item_id": "6a633ef8e95dfedc67ca95bc",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1228,20 +1124,73 @@
           "max": 0
         },
         "item": {
-          "_id": "692d88ec1eb679c1eace665d",
-          "power": 30000000,
+          "_id": "6a633ef8e95dfedc67ca95bc",
+          "power": 1200000000,
           "width": 1,
           "name": {
-            "en": "Neon Bytewave",
-            "cn": "Neon Bytewave",
-            "es": "Neon Bytewave",
-            "pt": "Neon Bytewave"
+            "en": "False Horizon",
+            "cn": "False Horizon",
+            "es": "False Horizon",
+            "pt": "False Horizon"
           },
           "description": {
-            "en": "Glows like an 80s sunset on a cracked CRT.",
-            "cn": "Glows like an 80s sunset on a cracked CRT.",
-            "es": "Glows like an 80s sunset on a cracked CRT.",
-            "pt": "Glows like an 80s sunset on a cracked CRT."
+            "en": "Every promising route leads somewhere. Just not where the map says.",
+            "cn": "Every promising route leads somewhere. Just not where the map says.",
+            "es": "Every promising route leads somewhere. Just not where the map says.",
+            "pt": "Every promising route leads somewhere. Just not where the map says."
+          },
+          "created_by_title": {
+            "link": "",
+            "text": ""
+          },
+          "level": 1,
+          "type": "merge",
+          "filename": "false_horizon",
+          "frames_data": {
+            "frame_width": 58,
+            "frame_height": 40,
+            "frames_count": 4
+          },
+          "is_can_be_sold_on_mp": false,
+          "bonus": 1400,
+          "is_in_set": false
+        }
+      },
+      {
+        "id": "6b342df51eae43e3c625f2c6",
+        "item_id": "6a97d2b8d8c4c4f046a753a1",
+        "amount": 1,
+        "currency": "",
+        "ttl_time": 0,
+        "required_level": 22,
+        "type": "miner",
+        "title": {
+          "en": "Miner Reward",
+          "cn": "Miner Reward"
+        },
+        "description": {
+          "en": "Miner Reward Description",
+          "cn": "Miner Reward Description"
+        },
+        "range_count": {
+          "min": 1,
+          "max": 0
+        },
+        "item": {
+          "_id": "6a97d2b8d8c4c4f046a753a1",
+          "power": 1000000000,
+          "width": 2,
+          "name": {
+            "en": "Odd Boost",
+            "cn": "Odd Boost",
+            "es": "Odd Boost",
+            "pt": "Odd Boost"
+          },
+          "description": {
+            "en": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "cn": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "es": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "pt": "Strange signal, weird energy, and somehow exactly the boost you needed."
           },
           "created_by_title": {
             "link": "",
@@ -1249,40 +1198,19 @@
           },
           "level": 3,
           "type": "merge",
-          "filename": "neon_bytewave",
+          "filename": "odd_boost",
           "frames_data": {
-            "frame_width": 58,
-            "frame_height": 40
+            "frame_width": 116,
+            "frame_height": 50
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 900,
+          "bonus": 2500,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b00",
-        "item_id": null,
-        "amount": 50,
-        "currency": "",
-        "ttl_time": 0,
-        "required_level": 22,
-        "type": "season_pass_xp",
-        "title": {
-          "en": "Season Pass XP",
-          "cn": "Season Pass XP"
-        },
-        "description": {
-          "en": "Season Pass XP Description",
-          "cn": "Season Pass XP Description"
-        },
-        "range_count": {
-          "min": 1,
-          "max": 0
-        }
-      },
-      {
-        "id": "6aba2f31b94e4ce33de87b02",
-        "item_id": "6aba2260b66efc121392430e",
+        "id": "6b342df51eae43e3c625f2c8",
+        "item_id": "6b342aba420c6e06b308118d",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1301,20 +1229,20 @@
           "max": 0
         },
         "item": {
-          "_id": "6aba2260b66efc121392430e",
-          "power": 115000000,
+          "_id": "6b342aba420c6e06b308118d",
+          "power": 3500000000,
           "width": 2,
           "name": {
-            "en": "Eternal Sleeper",
-            "cn": "Eternal Sleeper",
-            "es": "Eternal Sleeper",
-            "pt": "Eternal Sleeper"
+            "en": "The Braincell",
+            "cn": "The Braincell",
+            "es": "The Braincell",
+            "pt": "The Braincell"
           },
           "description": {
-            "en": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "cn": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "es": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "pt": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under."
+            "en": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "cn": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "es": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "pt": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time."
           },
           "created_by_title": {
             "link": "",
@@ -1322,7 +1250,7 @@
           },
           "level": 0,
           "type": "basic",
-          "filename": "eternal_sleeper",
+          "filename": "the_braincell",
           "frames_data": {
             "frame_width": 116,
             "frame_height": 50,
@@ -1334,8 +1262,8 @@
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b04",
-        "item_id": "692d88ec1eb679c1eace6663",
+        "id": "6b342df51eae43e3c625f2ca",
+        "item_id": "68839c6e1560d1f293c78e71",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1354,20 +1282,20 @@
           "max": 0
         },
         "item": {
-          "_id": "692d88ec1eb679c1eace6663",
-          "power": 85000000,
-          "width": 1,
+          "_id": "68839c6e1560d1f293c78e71",
+          "power": 1809000000,
+          "width": 2,
           "name": {
-            "en": "Neon Bytewave",
-            "cn": "Neon Bytewave",
-            "es": "Neon Bytewave",
-            "pt": "Neon Bytewave"
+            "en": "Grand Crypto Canyon",
+            "cn": "Grand Crypto Canyon",
+            "es": "Grand Crypto Canyon",
+            "pt": "Grand Crypto Canyon"
           },
           "description": {
-            "en": "Glows like an 80s sunset on a cracked CRT.",
-            "cn": "Glows like an 80s sunset on a cracked CRT.",
-            "es": "Glows like an 80s sunset on a cracked CRT.",
-            "pt": "Glows like an 80s sunset on a cracked CRT."
+            "en": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "cn": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "es": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep.",
+            "pt": "Carved by time and coded in ambition, this miner rides through the blockchain like a lone outlaw in the digital Wild West. Every block is a gold nugget waiting to be claimed—so saddle up, partner, the canyon’s rich and the rewards run deep."
           },
           "created_by_title": {
             "link": "",
@@ -1375,59 +1303,72 @@
           },
           "level": 4,
           "type": "merge",
-          "filename": "neon_bytewave",
+          "filename": "grand_crypto_canyon",
           "frames_data": {
-            "frame_width": 58,
-            "frame_height": 40
+            "frame_width": 116,
+            "frame_height": 50
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 1800,
+          "bonus": 5500,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b06",
-        "item_id": "6aaaaf08d22bc3a874f7b065",
+        "id": "6b342df51eae43e3c625f2cc",
+        "item_id": "6a633ef8e95dfedc67ca95c3",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 25,
-        "type": "utility_item",
+        "type": "miner",
         "title": {
-          "en": "Utility Item",
-          "cn": "Utility Item"
+          "en": "Miner Reward",
+          "cn": "Miner Reward"
         },
         "description": {
-          "en": "Utility Reward Description",
-          "cn": "Utility Reward Description"
+          "en": "Miner Reward Description",
+          "cn": "Miner Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
-          "media": {
-            "preview_url": "static/img/market/utility_items/lunch_box.png"
-          },
-          "_id": "6aaaaf08d22bc3a874f7b065",
+          "_id": "6a633ef8e95dfedc67ca95c3",
+          "power": 3100000000,
+          "width": 1,
           "name": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
+            "en": "False Horizon",
+            "cn": "False Horizon",
+            "es": "False Horizon",
+            "pt": "False Horizon"
           },
           "description": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
+            "en": "Every promising route leads somewhere. Just not where the map says.",
+            "cn": "Every promising route leads somewhere. Just not where the map says.",
+            "es": "Every promising route leads somewhere. Just not where the map says.",
+            "pt": "Every promising route leads somewhere. Just not where the map says."
           },
-          "type": "lunch_box"
+          "created_by_title": {
+            "link": "",
+            "text": ""
+          },
+          "level": 2,
+          "type": "merge",
+          "filename": "false_horizon",
+          "frames_data": {
+            "frame_width": 58,
+            "frame_height": 40,
+            "frames_count": 4
+          },
+          "is_can_be_sold_on_mp": false,
+          "bonus": 2200,
+          "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b08",
-        "item_id": "6aba2260b66efc1213924312",
+        "id": "6b342df51eae43e3c625f2ce",
+        "item_id": "6b342aba420c6e06b308118d",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1446,40 +1387,41 @@
           "max": 0
         },
         "item": {
-          "_id": "6aba2260b66efc1213924312",
-          "power": 350000000,
+          "_id": "6b342aba420c6e06b308118d",
+          "power": 3500000000,
           "width": 2,
           "name": {
-            "en": "Eternal Sleeper",
-            "cn": "Eternal Sleeper",
-            "es": "Eternal Sleeper",
-            "pt": "Eternal Sleeper"
+            "en": "The Braincell",
+            "cn": "The Braincell",
+            "es": "The Braincell",
+            "pt": "The Braincell"
           },
           "description": {
-            "en": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "cn": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "es": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "pt": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under."
+            "en": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "cn": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "es": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "pt": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 1,
-          "type": "merge",
-          "filename": "eternal_sleeper",
+          "level": 0,
+          "type": "basic",
+          "filename": "the_braincell",
           "frames_data": {
             "frame_width": 116,
-            "frame_height": 50
+            "frame_height": 50,
+            "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 1500,
+          "bonus": 600,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b0a",
-        "item_id": "6a47a41e740408504dc50c3b",
+        "id": "6b342df51eae43e3c625f2d0",
+        "item_id": "6a97d2b8d8c4c4f046a753a8",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1498,81 +1440,217 @@
           "max": 0
         },
         "item": {
-          "_id": "6a47a41e740408504dc50c3b",
-          "power": 540000000,
+          "_id": "6a97d2b8d8c4c4f046a753a8",
+          "power": 2500000000,
           "width": 2,
           "name": {
-            "en": "Chains of Freedom",
-            "cn": "Chains of Freedom",
-            "es": "Chains of Freedom",
-            "pt": "Chains of Freedom"
+            "en": "Odd Boost",
+            "cn": "Odd Boost",
+            "es": "Odd Boost",
+            "pt": "Odd Boost"
           },
           "description": {
-            "en": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "cn": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "es": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "pt": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier."
+            "en": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "cn": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "es": "Strange signal, weird energy, and somehow exactly the boost you needed.",
+            "pt": "Strange signal, weird energy, and somehow exactly the boost you needed."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 2,
+          "level": 4,
           "type": "merge",
-          "filename": "chains_of_freedom",
+          "filename": "odd_boost",
           "frames_data": {
             "frame_width": 116,
-            "frame_height": 50,
-            "frames_count": 4
+            "frame_height": 50
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 5000,
+          "bonus": 4500,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b0c",
-        "item_id": "6aaaaf08d22bc3a874f7b065",
+        "id": "6b342df51eae43e3c625f2d2",
+        "item_id": "6a4bfa9a740408504dca9644",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 28,
-        "type": "utility_item",
+        "type": "mystery_box",
         "title": {
-          "en": "Utility Item",
-          "cn": "Utility Item"
+          "en": "Loot Box",
+          "cn": "Loot Box"
         },
         "description": {
-          "en": "Utility Reward Description",
-          "cn": "Utility Reward Description"
+          "en": "Mystery Box Reward Description",
+          "cn": "Mystery Box Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
+          "_id": "6a4bfa9a740408504dca9644",
+          "title": {
+            "en": "Large Freon Case",
+            "cn": "",
+            "es": "",
+            "pt": ""
+          },
+          "items": [
+            {
+              "type": "FREON",
+              "amount": 500000000000,
+              "sort": 0,
+              "item_info": null,
+              "base_color_hex": "ffdc00"
+            },
+            {
+              "type": "FREON",
+              "amount": 200000000000,
+              "sort": 1,
+              "item_info": null,
+              "base_color_hex": "ffdc00"
+            },
+            {
+              "type": "FREON",
+              "amount": 150000000000,
+              "sort": 2,
+              "item_info": null,
+              "base_color_hex": "ffdc00"
+            },
+            {
+              "type": "FREON",
+              "amount": 100000000000,
+              "sort": 3,
+              "item_info": null,
+              "base_color_hex": "ffdc00"
+            },
+            {
+              "type": "FREON",
+              "amount": 35000000000,
+              "sort": 4,
+              "item_info": null,
+              "base_color_hex": "ff2fd1"
+            },
+            {
+              "type": "FREON",
+              "amount": 20000000000,
+              "sort": 5,
+              "item_info": null,
+              "base_color_hex": "ff2fd1"
+            },
+            {
+              "type": "FREON",
+              "amount": 15000000000,
+              "sort": 6,
+              "item_info": null,
+              "base_color_hex": "ff2fd1"
+            },
+            {
+              "type": "FREON",
+              "amount": 10000000000,
+              "sort": 7,
+              "item_info": null,
+              "base_color_hex": "ff2fd1"
+            },
+            {
+              "type": "FREON",
+              "amount": 9000000000,
+              "sort": 8,
+              "item_info": null,
+              "base_color_hex": "03e1e4"
+            },
+            {
+              "type": "FREON",
+              "amount": 8500000000,
+              "sort": 9,
+              "item_info": null,
+              "base_color_hex": "03e1e4"
+            },
+            {
+              "type": "FREON",
+              "amount": 8000000000,
+              "sort": 10,
+              "item_info": null,
+              "base_color_hex": "03e1e4"
+            },
+            {
+              "type": "FREON",
+              "amount": 7500000000,
+              "sort": 11,
+              "item_info": null,
+              "base_color_hex": "03e1e4"
+            },
+            {
+              "type": "FREON",
+              "amount": 7000000000,
+              "sort": 12,
+              "item_info": null,
+              "base_color_hex": "2bd600"
+            },
+            {
+              "type": "FREON",
+              "amount": 6800000000,
+              "sort": 13,
+              "item_info": null,
+              "base_color_hex": "2bd600"
+            },
+            {
+              "type": "FREON",
+              "amount": 6600000000,
+              "sort": 14,
+              "item_info": null,
+              "base_color_hex": "2bd600"
+            },
+            {
+              "type": "FREON",
+              "amount": 6500000000,
+              "sort": 15,
+              "item_info": null,
+              "base_color_hex": "2bd600"
+            },
+            {
+              "type": "FREON",
+              "amount": 1500000000,
+              "sort": 16,
+              "item_info": null,
+              "base_color_hex": "dddddd"
+            },
+            {
+              "type": "FREON",
+              "amount": 1450000000,
+              "sort": 17,
+              "item_info": null,
+              "base_color_hex": "dddddd"
+            },
+            {
+              "type": "FREON",
+              "amount": 1400000000,
+              "sort": 18,
+              "item_info": null,
+              "base_color_hex": "dddddd"
+            },
+            {
+              "type": "FREON",
+              "amount": 1250000000,
+              "sort": 19,
+              "item_info": null,
+              "base_color_hex": "dddddd"
+            }
+          ],
           "media": {
-            "preview_url": "static/img/market/utility_items/lunch_box.png"
-          },
-          "_id": "6aaaaf08d22bc3a874f7b065",
-          "name": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
-          },
-          "description": {
-            "en": "Lunch Box",
-            "cn": "Lunch Box",
-            "es": "Lunch Box",
-            "pt": "Lunch Box"
-          },
-          "type": "lunch_box"
+            "box_url": "static/img/mystery_boxes/6a4bfa9a740408504dca9644/box_img_e33a0e0a-d172-44a3-8a8f-262899f269c9.png",
+            "cover_url": "static/img/mystery_boxes/6a4bfa9a740408504dca9644/cover_img_7331f332-90da-4d42-8be7-969d5e97c77d.png",
+            "box_image_url": "static/img/mystery_boxes/6a4bfa9a740408504dca9644/box_img_url_583d2cb1-91e5-403a-93aa-a8fcf394d53e.png"
+          }
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b0e",
-        "item_id": "6aba2260b66efc1213924319",
+        "id": "6b342df51eae43e3c625f2d4",
+        "item_id": "6b342aba420c6e06b3081191",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1591,40 +1669,41 @@
           "max": 0
         },
         "item": {
-          "_id": "6aba2260b66efc1213924319",
-          "power": 1000000000,
+          "_id": "6b342aba420c6e06b3081191",
+          "power": 9000000000,
           "width": 2,
           "name": {
-            "en": "Eternal Sleeper",
-            "cn": "Eternal Sleeper",
-            "es": "Eternal Sleeper",
-            "pt": "Eternal Sleeper"
+            "en": "The Braincell",
+            "cn": "The Braincell",
+            "es": "The Braincell",
+            "pt": "The Braincell"
           },
           "description": {
-            "en": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "cn": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "es": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "pt": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under."
+            "en": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "cn": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "es": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "pt": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 2,
+          "level": 1,
           "type": "merge",
-          "filename": "eternal_sleeper",
+          "filename": "the_braincell",
           "frames_data": {
             "frame_width": 116,
-            "frame_height": 50
+            "frame_height": 50,
+            "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 2300,
+          "bonus": 1200,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b10",
-        "item_id": "6a47a41e740408504dc50c3b",
+        "id": "6b342df51eae43e3c625f2d6",
+        "item_id": "6a633ef8e95dfedc67ca95ca",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1643,20 +1722,73 @@
           "max": 0
         },
         "item": {
-          "_id": "6a47a41e740408504dc50c3b",
-          "power": 540000000,
-          "width": 2,
+          "_id": "6a633ef8e95dfedc67ca95ca",
+          "power": 8200000000,
+          "width": 1,
           "name": {
-            "en": "Chains of Freedom",
-            "cn": "Chains of Freedom",
-            "es": "Chains of Freedom",
-            "pt": "Chains of Freedom"
+            "en": "False Horizon",
+            "cn": "False Horizon",
+            "es": "False Horizon",
+            "pt": "False Horizon"
           },
           "description": {
-            "en": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "cn": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "es": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "pt": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier."
+            "en": "Every promising route leads somewhere. Just not where the map says.",
+            "cn": "Every promising route leads somewhere. Just not where the map says.",
+            "es": "Every promising route leads somewhere. Just not where the map says.",
+            "pt": "Every promising route leads somewhere. Just not where the map says."
+          },
+          "created_by_title": {
+            "link": "",
+            "text": ""
+          },
+          "level": 3,
+          "type": "merge",
+          "filename": "false_horizon",
+          "frames_data": {
+            "frame_width": 58,
+            "frame_height": 40,
+            "frames_count": 4
+          },
+          "is_can_be_sold_on_mp": false,
+          "bonus": 3400,
+          "is_in_set": false
+        }
+      },
+      {
+        "id": "6b342df51eae43e3c625f2d8",
+        "item_id": "6b342aba420c6e06b3081198",
+        "amount": 1,
+        "currency": "",
+        "ttl_time": 0,
+        "required_level": 31,
+        "type": "miner",
+        "title": {
+          "en": "Miner Reward",
+          "cn": "Miner Reward"
+        },
+        "description": {
+          "en": "Miner Reward Description",
+          "cn": "Miner Reward Description"
+        },
+        "range_count": {
+          "min": 1,
+          "max": 0
+        },
+        "item": {
+          "_id": "6b342aba420c6e06b3081198",
+          "power": 25000000000,
+          "width": 2,
+          "name": {
+            "en": "The Braincell",
+            "cn": "The Braincell",
+            "es": "The Braincell",
+            "pt": "The Braincell"
+          },
+          "description": {
+            "en": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "cn": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "es": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "pt": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time."
           },
           "created_by_title": {
             "link": "",
@@ -1664,41 +1796,20 @@
           },
           "level": 2,
           "type": "merge",
-          "filename": "chains_of_freedom",
+          "filename": "the_braincell",
           "frames_data": {
             "frame_width": 116,
             "frame_height": 50,
             "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 5000,
+          "bonus": 2000,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b12",
-        "item_id": null,
-        "amount": 150,
-        "currency": "",
-        "ttl_time": 0,
-        "required_level": 31,
-        "type": "season_pass_xp",
-        "title": {
-          "en": "Season Pass XP",
-          "cn": "Season Pass XP"
-        },
-        "description": {
-          "en": "Season Pass XP Description",
-          "cn": "Season Pass XP Description"
-        },
-        "range_count": {
-          "min": 1,
-          "max": 0
-        }
-      },
-      {
-        "id": "6aba2f31b94e4ce33de87b14",
-        "item_id": "6a47a41e740408504dc50c42",
+        "id": "6b342df51eae43e3c625f2da",
+        "item_id": "6a633ef8e95dfedc67ca95d1",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1717,93 +1828,80 @@
           "max": 0
         },
         "item": {
-          "_id": "6a47a41e740408504dc50c42",
-          "power": 2000000000,
-          "width": 2,
+          "_id": "6a633ef8e95dfedc67ca95d1",
+          "power": 21500000000,
+          "width": 1,
           "name": {
-            "en": "Chains of Freedom",
-            "cn": "Chains of Freedom",
-            "es": "Chains of Freedom",
-            "pt": "Chains of Freedom"
+            "en": "False Horizon",
+            "cn": "False Horizon",
+            "es": "False Horizon",
+            "pt": "False Horizon"
           },
           "description": {
-            "en": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "cn": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "es": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "pt": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier."
+            "en": "Every promising route leads somewhere. Just not where the map says.",
+            "cn": "Every promising route leads somewhere. Just not where the map says.",
+            "es": "Every promising route leads somewhere. Just not where the map says.",
+            "pt": "Every promising route leads somewhere. Just not where the map says."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 3,
+          "level": 4,
           "type": "merge",
-          "filename": "chains_of_freedom",
+          "filename": "false_horizon",
           "frames_data": {
-            "frame_width": 116,
-            "frame_height": 50,
+            "frame_width": 58,
+            "frame_height": 40,
             "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 8000,
+          "bonus": 5200,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b16",
-        "item_id": "6aba2260b66efc1213924320",
+        "id": "6b342df51eae43e3c625f2dc",
+        "item_id": "69e243291b59349974d8f5a5",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
         "required_level": 33,
-        "type": "miner",
+        "type": "rack",
         "title": {
-          "en": "Miner Reward",
-          "cn": "Miner Reward"
+          "en": "Rack Title",
+          "cn": "Rack Title"
         },
         "description": {
-          "en": "Miner Reward Description",
-          "cn": "Miner Reward Description"
+          "en": "Rack Reward Description",
+          "cn": "Rack Reward Description"
         },
         "range_count": {
           "min": 1,
           "max": 0
         },
         "item": {
-          "_id": "6aba2260b66efc1213924320",
-          "power": 3500000000,
-          "width": 2,
+          "_id": "69e243291b59349974d8f5a5",
+          "capacity": 8,
           "name": {
-            "en": "Eternal Sleeper",
-            "cn": "Eternal Sleeper",
-            "es": "Eternal Sleeper",
-            "pt": "Eternal Sleeper"
+            "en": "Aquarium Rack 8",
+            "cn": "Aquarium Rack 8",
+            "es": "",
+            "pt": ""
           },
           "description": {
-            "en": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "cn": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "es": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "pt": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under."
+            "en": "A calm, glass-lined rack where your miners hum beneath the surface. Quiet, steady, and always working.",
+            "cn": "A calm, glass-lined rack where your miners hum beneath the surface. Quiet, steady, and always working.",
+            "es": "",
+            "pt": ""
           },
-          "created_by_title": {
-            "link": "",
-            "text": ""
-          },
-          "level": 3,
-          "type": "merge",
-          "filename": "eternal_sleeper",
-          "frames_data": {
-            "frame_width": 116,
-            "frame_height": 50
-          },
-          "is_can_be_sold_on_mp": false,
-          "bonus": 3200,
+          "is_can_be_sold_on_mp": true,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b18",
-        "item_id": "6a47a41e740408504dc50c49",
+        "id": "6b342df51eae43e3c625f2de",
+        "item_id": "6b342aba420c6e06b308119f",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1822,41 +1920,41 @@
           "max": 0
         },
         "item": {
-          "_id": "6a47a41e740408504dc50c49",
-          "power": 6000000000,
+          "_id": "6b342aba420c6e06b308119f",
+          "power": 65000000000,
           "width": 2,
           "name": {
-            "en": "Chains of Freedom",
-            "cn": "Chains of Freedom",
-            "es": "Chains of Freedom",
-            "pt": "Chains of Freedom"
+            "en": "The Braincell",
+            "cn": "The Braincell",
+            "es": "The Braincell",
+            "pt": "The Braincell"
           },
           "description": {
-            "en": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "cn": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "es": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier.",
-            "pt": "Forged in the spirit of independence, this miner carries the strength, courage, and promise of freedom into the crypto frontier."
+            "en": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "cn": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "es": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "pt": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time."
           },
           "created_by_title": {
             "link": "",
             "text": ""
           },
-          "level": 4,
+          "level": 3,
           "type": "merge",
-          "filename": "chains_of_freedom",
+          "filename": "the_braincell",
           "frames_data": {
             "frame_width": 116,
             "frame_height": 50,
             "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 10000,
+          "bonus": 3500,
           "is_in_set": false
         }
       },
       {
-        "id": "6aba2f31b94e4ce33de87b1a",
-        "item_id": "6aba2260b66efc1213924327",
+        "id": "6b342df51eae43e3c625f2e0",
+        "item_id": "6b342aba420c6e06b30811a6",
         "amount": 1,
         "currency": "",
         "ttl_time": 0,
@@ -1875,20 +1973,20 @@
           "max": 0
         },
         "item": {
-          "_id": "6aba2260b66efc1213924327",
-          "power": 10000000000,
+          "_id": "6b342aba420c6e06b30811a6",
+          "power": 170000000000,
           "width": 2,
           "name": {
-            "en": "Eternal Sleeper",
-            "cn": "Eternal Sleeper",
-            "es": "Eternal Sleeper",
-            "pt": "Eternal Sleeper"
+            "en": "The Braincell",
+            "cn": "The Braincell",
+            "es": "The Braincell",
+            "pt": "The Braincell"
           },
           "description": {
-            "en": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "cn": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "es": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under.",
-            "pt": "Lined with deep crimson silk and sealed with polished brass handles. Keeps old secrets buried, resting souls undisturbed, and phantom profits humming quietly six feet under."
+            "en": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "cn": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "es": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time.",
+            "pt": "Floats calmly in liquid suspension behind the glass, carrying the entire operation on one heroic thought at a time."
           },
           "created_by_title": {
             "link": "",
@@ -1896,13 +1994,14 @@
           },
           "level": 4,
           "type": "merge",
-          "filename": "eternal_sleeper",
+          "filename": "the_braincell",
           "frames_data": {
             "frame_width": 116,
-            "frame_height": 50
+            "frame_height": 50,
+            "frames_count": 4
           },
           "is_can_be_sold_on_mp": false,
-          "bonus": 4500,
+          "bonus": 5500,
           "is_in_set": false
         }
       }
@@ -1910,178 +2009,178 @@
     "levels_config": [
       {
         "level": 1,
-        "level_xp": 1500,
-        "required_xp": 1500
+        "level_xp": 500,
+        "required_xp": 500
       },
       {
         "level": 2,
-        "level_xp": 500,
-        "required_xp": 2000
+        "level_xp": 1000,
+        "required_xp": 1500
       },
       {
         "level": 3,
-        "level_xp": 5000,
-        "required_xp": 7000
+        "level_xp": 1000,
+        "required_xp": 2500
       },
       {
         "level": 4,
-        "level_xp": 1500,
-        "required_xp": 8500
+        "level_xp": 1250,
+        "required_xp": 3750
       },
       {
         "level": 5,
-        "level_xp": 5000,
-        "required_xp": 13500
+        "level_xp": 1500,
+        "required_xp": 5250
       },
       {
         "level": 6,
-        "level_xp": 10000,
-        "required_xp": 23500
+        "level_xp": 1750,
+        "required_xp": 7000
       },
       {
         "level": 7,
-        "level_xp": 4500,
-        "required_xp": 28000
+        "level_xp": 1750,
+        "required_xp": 8750
       },
       {
         "level": 8,
-        "level_xp": 11000,
-        "required_xp": 39000
+        "level_xp": 1750,
+        "required_xp": 10500
       },
       {
         "level": 9,
-        "level_xp": 20000,
-        "required_xp": 59000
+        "level_xp": 2000,
+        "required_xp": 12500
       },
       {
         "level": 10,
-        "level_xp": 35000,
-        "required_xp": 94000
+        "level_xp": 2000,
+        "required_xp": 14500
       },
       {
         "level": 11,
-        "level_xp": 15000,
-        "required_xp": 109000
+        "level_xp": 2250,
+        "required_xp": 16750
       },
       {
         "level": 12,
-        "level_xp": 30000,
-        "required_xp": 139000
+        "level_xp": 2250,
+        "required_xp": 19000
       },
       {
         "level": 13,
-        "level_xp": 35000,
-        "required_xp": 174000
+        "level_xp": 2500,
+        "required_xp": 21500
       },
       {
         "level": 14,
-        "level_xp": 75000,
-        "required_xp": 249000
+        "level_xp": 13250,
+        "required_xp": 34750
       },
       {
         "level": 15,
-        "level_xp": 250000,
-        "required_xp": 499000
+        "level_xp": 12250,
+        "required_xp": 47000
       },
       {
         "level": 16,
-        "level_xp": 15000,
-        "required_xp": 514000
+        "level_xp": 14500,
+        "required_xp": 61500
       },
       {
         "level": 17,
-        "level_xp": 100000,
-        "required_xp": 614000
+        "level_xp": 40000,
+        "required_xp": 101500
       },
       {
         "level": 18,
-        "level_xp": 35000,
-        "required_xp": 649000
+        "level_xp": 75000,
+        "required_xp": 176500
       },
       {
         "level": 19,
-        "level_xp": 1000000,
-        "required_xp": 1649000
+        "level_xp": 75000,
+        "required_xp": 251500
       },
       {
         "level": 20,
-        "level_xp": 200000,
-        "required_xp": 1849000
+        "level_xp": 80000,
+        "required_xp": 331500
       },
       {
         "level": 21,
         "level_xp": 250000,
-        "required_xp": 2099000
+        "required_xp": 581500
       },
       {
         "level": 22,
-        "level_xp": 75000,
-        "required_xp": 2174000
+        "level_xp": 340000,
+        "required_xp": 921500
       },
       {
         "level": 23,
-        "level_xp": 1000000,
-        "required_xp": 3174000
+        "level_xp": 700000,
+        "required_xp": 1621500
       },
       {
         "level": 24,
-        "level_xp": 700000,
-        "required_xp": 3874000
+        "level_xp": 500000,
+        "required_xp": 2121500
       },
       {
         "level": 25,
-        "level_xp": 200000,
-        "required_xp": 4074000
+        "level_xp": 1500000,
+        "required_xp": 3621500
       },
       {
         "level": 26,
-        "level_xp": 3000000,
-        "required_xp": 7074000
+        "level_xp": 2500000,
+        "required_xp": 6121500
       },
       {
         "level": 27,
-        "level_xp": 4500000,
-        "required_xp": 11574000
+        "level_xp": 2750000,
+        "required_xp": 8871500
       },
       {
         "level": 28,
-        "level_xp": 200000,
-        "required_xp": 11774000
+        "level_xp": 500000,
+        "required_xp": 9371500
       },
       {
         "level": 29,
-        "level_xp": 10000000,
-        "required_xp": 21774000
+        "level_xp": 12000000,
+        "required_xp": 21371500
       },
       {
         "level": 30,
-        "level_xp": 4500000,
-        "required_xp": 26274000
+        "level_xp": 5000000,
+        "required_xp": 26371500
       },
       {
         "level": 31,
-        "level_xp": 300000,
-        "required_xp": 26574000
+        "level_xp": 20000000,
+        "required_xp": 46371500
       },
       {
         "level": 32,
-        "level_xp": 17500000,
-        "required_xp": 44074000
+        "level_xp": 15000000,
+        "required_xp": 61371500
       },
       {
         "level": 33,
-        "level_xp": 30000000,
-        "required_xp": 74074000
+        "level_xp": 5000000,
+        "required_xp": 66371500
       },
       {
         "level": 34,
-        "level_xp": 50000000,
-        "required_xp": 124074000
+        "level_xp": 120000000,
+        "required_xp": 186371500
       },
       {
         "level": 35,
-        "level_xp": 90000000,
-        "required_xp": 214074000
+        "level_xp": 200000000,
+        "required_xp": 386371500
       }
     ]
   }

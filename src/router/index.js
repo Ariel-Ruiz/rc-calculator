@@ -6,6 +6,7 @@ import PE from '../pages/PE.vue'
 import BurningEvent from '../pages/BurningEvent.vue'
 import Rooms from '../pages/Rooms.vue'
 import Hamsters from '../pages/Hamsters.vue'
+import Freon from '../pages/Freon.vue'
 import Marketplace from '../pages/Marketplace.vue'
 // --- Hidden route (comment/uncomment to toggle) ---
 import MergeRatios from '../pages/MergeRatios.vue'
@@ -66,6 +67,15 @@ const routes = [
     meta: {
       title: 'Hamsters | RC Calculator',
       description: 'Manage your RollerCoin hamsters for expeditions.',
+    }
+  },
+  {
+    path: '/freon',
+    name: 'Freon',
+    component: Freon,
+    meta: {
+      title: 'Freon Event | RC Calculator',
+      description: 'Optimize your RollerCoin Freon event: hamster slots, upgrades and rotation for the most bonus.',
     }
   },
   {

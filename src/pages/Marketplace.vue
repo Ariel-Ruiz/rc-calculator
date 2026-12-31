@@ -506,14 +506,14 @@ export default {
 
     getRltPerPh(item) {
       const v = this.getRltPerPhNum(item)
-      return v !== null ? v.toFixed(2) : '0'
+      return v !== null ? parseFloat(v.toFixed(4)) : '0'
     },
 
     getRltPerBonus(item) {
       const b = parseFloat(item.bonus) || 0
       if (b === 0) return '-'
       const v = this.getRltPerBonusNum(item)
-      return v !== null ? v.toFixed(2) + ' RLT' : '-'
+      return v !== null ? parseFloat(v.toFixed(4)) + ' RLT' : '-'
     },
 
     // Storage

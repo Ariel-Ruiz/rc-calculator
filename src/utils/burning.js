@@ -16,7 +16,7 @@ export function calcularPuntos(poder, bonus, isSellable = false) {
   else if (poder.includes('Ph/s')) poderEnPhs = valorPoder
   else if (poder.includes('Th/s')) poderEnPhs = valorPoder / 1000
 
-  let pointsXPh = 1000
+  let pointsXPh = 500
   // if (poderEnPhs >= 10 && isSellable) pointsXPh = 3000        // pointsXBonus 60
   // else if (poderEnPhs >= 10) pointsXPh = 2000                 // 40
   // else if (poderEnPhs >= 5 && isSellable) pointsXPh = 3750    // 75

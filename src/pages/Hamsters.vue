@@ -1,8 +1,23 @@
 <template>
-  <div class="hamsters-container">
-    <h1 class="event-title">{{ t.hamsters?.title }}</h1>
+  <div :class="['hamsters-container', { 'ht-fit': activeTab !== 'expeditions' }]">
+    <div class="ht-head">
+    <h1 class="event-title">{{ currentTitle }}</h1>
+    <div class="v2-toggle-group ht-tabs">
+      <div
+        v-for="tab in tabs"
+        :key="tab.key"
+        :class="['v2-toggle-opt', { active: activeTab === tab.key }]"
+        role="button"
+        tabindex="0"
+        @click="activeTab = tab.key"
+        @keyup.enter="activeTab = tab.key"
+      >{{ t.hamsters?.[tab.label] }}</div>
+    </div>
+    </div>
 
+    <!-- TAB 1: EXPEDITIONS (survival table) -->
     <div
+      v-show="activeTab === 'expeditions'"
       class="hamsters-scroll-wrapper"
       ref="scrollWrapper"
       @mousedown="startDrag"
@@ -15,6 +30,7 @@
           <tr>
             <th colspan="2">{{ t.hamsters?.name }}</th>
             <th>{{ t.hamsters?.baseStats }}</th>
+            <th>{{ t.hamsters?.level }}</th>
             <th>{{ t.hamsters?.maxStatsSum }}</th>
             <th>{{ t.hamsters?.extraSurvival }}</th>
             <th>{{ t.hamsters?.baseSurvival }}</th>
@@ -40,11 +56,11 @@
           <template v-for="h in sortedHamsters">
             <tr
               :key="h.name"
-              :class="{ 'kitsumi-group': hasMaxStats(h), 'maxstats-hover': maxStatsHover === h.name }"
+              :class="{ 'kitsumi-group': hasTwoRows(h), 'maxstats-hover': maxStatsHover === h.name }"
               @mouseenter="onRowHover(h, true)"
               @mouseleave="onRowHover(h, false)"
             >
-              <td class="hamster-img-cell" :rowspan="hasMaxStats(h) ? 2 : 1">
+              <td class="hamster-img-cell" :rowspan="hasTwoRows(h) ? 2 : 1">
                 <img
                   v-if="h.img"
                   :src="getHamsterImg(h.img)"
@@ -52,20 +68,30 @@
                   class="hamster-img"
                 />
               </td>
-              <td class="hamster-name" :rowspan="hasMaxStats(h) ? 2 : 1">{{ h.name }}</td>
-              <td class="stats-cell" :rowspan="hasMaxStats(h) ? 2 : 1">
-                <div>❤️ {{ h.baseStats.hp }}</div>
-                <div>💪 {{ h.baseStats.str }}</div>
-                <div>🍀 {{ h.baseStats.luck }}</div>
+              <td class="hamster-name" :rowspan="hasTwoRows(h) ? 2 : 1">{{ h.name }}</td>
+              <td class="stats-cell" :rowspan="hasTwoRows(h) ? 2 : 1">
+                <div v-for="s in statKeys" :key="s" class="stats-row"><img :src="statIcons[s]" :alt="t.hamsters?.[s]" />{{ h.baseStats[s] }}</div>
+              </td>
+              <td class="level-cell" :rowspan="hasTwoRows(h) ? 2 : 1">
+                <input
+                  type="number"
+                  :min="h.maxed ? 50 : 1"
+                  max="100"
+                  class="level-input"
+                  :value="levels[h.name]"
+                  @input="setLevel(h, $event.target.value)"
+                  @mousedown.stop
+                  @click.stop
+                />
               </td>
               <td class="total-stats-cell">{{ getMaxStatsSum(h) }}</td>
               <td class="extra-survival-cell">
                 <span
-                  v-if="getSurviveAbility(h) !== 0"
+                  v-if="rowSurvive(h, 0) !== 0"
                   class="extra-survive-tag"
-                  :class="{ 'extra-survive-neg': getSurviveAbility(h) < 0 }"
+                  :class="{ 'extra-survive-neg': rowSurvive(h, 0) < 0 }"
                 >
-                  {{ getSurviveAbility(h) > 0 ? '+' : '' }}{{ getSurviveAbility(h) }}%
+                  {{ rowSurvive(h, 0) > 0 ? '+' : '' }}{{ rowSurvive(h, 0) }}%
                 </span>
               </td>
               <td class="survival-cell base-surv">
@@ -75,44 +101,47 @@
                 v-for="exp in expeditions"
                 :key="exp.name"
                 class="survival-cell"
-                :class="getSurvivalClass(getExpSurvivalMax(h, exp))"
+                :class="getSurvivalClass(rowExpSurvival(h, exp, 0))"
               >
-                {{ getExpSurvivalMax(h, exp).toFixed(2) }}%
+                {{ rowExpSurvival(h, exp, 0).toFixed(2) }}%
               </td>
             </tr>
             <tr
-              v-if="hasMaxStats(h)"
+              v-if="hasTwoRows(h)"
               :key="h.name + '-max'"
               :class="['kitsumi-row', 'kitsumi-group', { 'maxstats-hover': maxStatsHover === h.name }]"
               @mouseenter="onRowHover(h, true)"
               @mouseleave="onRowHover(h, false)"
             >
-              <td class="total-stats-cell">300</td>
+              <td class="total-stats-cell">{{ secondRowStats(h) }}</td>
               <td class="extra-survival-cell">
                 <span
-                  v-if="getSurviveAbility(h) !== 0"
+                  v-if="rowSurvive(h, 1) !== 0"
                   class="extra-survive-tag"
-                  :class="{ 'extra-survive-neg': getSurviveAbility(h) < 0 }"
+                  :class="{ 'extra-survive-neg': rowSurvive(h, 1) < 0 }"
                 >
-                  {{ getSurviveAbility(h) > 0 ? '+' : '' }}{{ getSurviveAbility(h) }}%
+                  {{ rowSurvive(h, 1) > 0 ? '+' : '' }}{{ rowSurvive(h, 1) }}%
                 </span>
               </td>
               <td class="survival-cell base-surv">
-                {{ getSurvivalFromStats(300).toFixed(2) }}%
+                {{ getSurvivalFromStats(secondRowStats(h)).toFixed(2) }}%
               </td>
               <td
                 v-for="exp in expeditions"
                 :key="exp.name + '-kit'"
                 class="survival-cell"
-                :class="getSurvivalClass(getExpSurvivalFromStats(300, h, exp))"
+                :class="getSurvivalClass(rowExpSurvival(h, exp, 1))"
               >
-                {{ getExpSurvivalFromStats(300, h, exp).toFixed(2) }}%
+                {{ rowExpSurvival(h, exp, 1).toFixed(2) }}%
               </td>
             </tr>
           </template>
         </tbody>
       </table>
     </div>
+
+    <HamsterInfo v-if="activeTab === 'hamsters'" />
+    <HamsterTracker v-if="activeTab === 'tracker'" />
   </div>
 </template>
 
@@ -120,26 +149,45 @@
 import '../styles/hamsters.css'
 import hamstersData from '../assets/hamsters.json'
 import expeditionsData from '../assets/expeditions.json'
+import HamsterInfo from '../components/hamsters/HamsterInfo.vue'
+import HamsterTracker from '../components/hamsters/HamsterTracker.vue'
+import { STAT_KEYS, statIcons } from '../components/hamsters/images'
+import { baseSurvival, difficultyInfluence, survivalClass, surviveAbility, totalAtLevel } from '../lib/hamsterStats'
 
 const hamsterImages = import.meta.glob('../assets/hamsters/*.{gif,png}', { eager: true })
 const expImages = import.meta.glob('../assets/expeditions/*.png', { eager: true })
 
 export default {
   name: 'Hamsters',
+  components: { HamsterInfo, HamsterTracker },
   inject: ['i18n'],
   data() {
     return {
       hamsters: hamstersData,
+      statKeys: STAT_KEYS,
+      statIcons,
+      levels: Object.fromEntries(hamstersData.map(h => [h.name, 50])),
       expeditions: expeditionsData.filter(e => !e._disabled),
       maxStatsHover: null,
       sortBy: null,
       dragging: false,
-      dragStart: { x: 0, y: 0, scrollLeft: 0, scrollTop: 0 }
+      dragStart: { x: 0, y: 0, scrollLeft: 0, scrollTop: 0 },
+      tabs: [
+        { key: 'expeditions', label: 'tabExpeditions' },
+        { key: 'hamsters', label: 'tabHamsters' },
+        { key: 'tracker', label: 'tabTracker' }
+      ],
+      activeTab: 'expeditions'
     }
   },
   computed: {
     t() {
       return this.i18n.t
+    },
+    currentTitle() {
+      if (this.activeTab === 'hamsters') return this.t.hamsters?.tabHamsters
+      if (this.activeTab === 'tracker') return this.t.hamsters?.tabTracker
+      return this.t.hamsters?.title
     },
     sortedHamsters() {
       if (!this.sortBy) return [...this.hamsters].reverse()
@@ -159,35 +207,45 @@ export default {
       return expImages[key]?.default || ''
     },
     hasMaxStats(h) {
-      return h.name === 'Kitsumi' || h.name === 'Anomaly' || h.name === 'Hammy Hooks' || h.name === 'Captain Jack Pot'
+      return h.boostStatsTotal != null || h.name === 'Kitsumi' || h.name === 'Anomaly' || h.name === 'Hammy Hooks' || h.name === 'Captain Jack Pot'
     },
-    getBaseStatsSum(h) {
-      return h.baseStats.hp + h.baseStats.str + h.baseStats.luck
+    hasSurviveVariants(h) {
+      return Array.isArray(h.surviveVariants) && h.surviveVariants.length === 2
+    },
+    hasTwoRows(h) {
+      return this.hasMaxStats(h) || this.hasSurviveVariants(h)
+    },
+    secondRowStats(h) {
+      if (h.boostStatsTotal != null) return h.boostStatsTotal
+      return this.hasMaxStats(h) ? 300 : this.getMaxStatsSum(h)
+    },
+    rowSurvive(h, i) {
+      return this.hasSurviveVariants(h) ? h.surviveVariants[i] : this.getSurviveAbility(h)
+    },
+    rowExpSurvival(h, exp, i) {
+      const stats = i === 0 ? this.getMaxStatsSum(h) : this.secondRowStats(h)
+      const base = this.calcBaseSurvival(stats)
+      const diff = this.getDifficultyInfluence(exp.difficulty, h)
+      return Math.max(0, Math.min(100, base + diff + this.rowSurvive(h, i)))
     },
     getMaxStatsSum(h) {
-      if (h.maxed) return this.getBaseStatsSum(h)
-      return this.getBaseStatsSum(h) + 49
+      return totalAtLevel(h, this.levels[h.name] ?? 50)
+    },
+    setLevel(h, value) {
+      const min = h.maxed ? 50 : 1
+      let n = parseInt(value, 10)
+      if (isNaN(n)) n = min
+      n = Math.max(min, Math.min(100, n))
+      this.levels[h.name] = n
     },
     getSurviveAbility(h) {
-      const ab = h.abilities.find(a => a.type === 'survive')
-      return ab ? ab.value : 0
+      return surviveAbility(h)
     },
     calcBaseSurvival(statsSum) {
-      if (statsSum <= 0) return 20
-      if (statsSum >= 300) return 90
-      const xs = [0,50,100,149,150,185,200,215,220,244,250,275,300]
-      const ys = [20,20.38,24.71,33.66,33.83,43.07,47.75,52.86,54.66,64.77,66.47,77.64,90]
-      const b = [-0.00571300,0.03422600,0.15140901,0.16944201,0.17229283,0.30644558,0.32602998,0.34743449,0.38549803,0.30828725,0.29884486,0.50947290]
-      const c = [0.00000000,0.00079878,0.00154488,-0.00117686,0.00402768,-0.00019474,0.00150037,-0.00007340,0.00768611,-0.01090323,0.00932950,-0.00090437]
-      const d = [0.00000533,0.00000497,-0.00001852,0.00173485,-0.00004021,0.00003767,-0.00003497,0.00051730,-0.00025819,0.00112404,-0.00013645,0.00001206]
-      let i = 0
-      for (i = 0; i < xs.length - 2; i++) { if (statsSum < xs[i + 1]) break }
-      const dx = statsSum - xs[i]
-      const result = ys[i] + b[i] * dx + c[i] * dx * dx + d[i] * dx * dx * dx
-      return Math.max(20, Math.min(90, result))
+      return baseSurvival(statsSum)
     },
-    getDifficultyInfluence(difficulty) {
-      return 5 - (difficulty - 1) * (10 / 9)
+    getDifficultyInfluence(difficulty, h) {
+      return difficultyInfluence(difficulty, h)
     },
     getSurvivalFromStats(statsSum) {
       return this.calcBaseSurvival(statsSum)
@@ -198,7 +256,7 @@ export default {
     },
     getExpSurvivalFromStats(statsSum, h, exp) {
       const base = this.calcBaseSurvival(statsSum)
-      const diff = this.getDifficultyInfluence(exp.difficulty)
+      const diff = this.getDifficultyInfluence(exp.difficulty, h)
       const ability = this.getSurviveAbility(h)
       return Math.max(0, Math.min(100, base + diff + ability))
     },
@@ -207,9 +265,7 @@ export default {
       return this.getExpSurvivalFromStats(maxStats, h, exp)
     },
     getSurvivalClass(value) {
-      if (value >= 70) return 'survival-high'
-      if (value >= 40) return 'survival-mid'
-      return 'survival-low'
+      return survivalClass(value)
     },
     toggleSort(exp) {
       if (this.sortBy && this.sortBy.name === exp.name) {
@@ -219,7 +275,7 @@ export default {
       }
     },
     onRowHover(h, enter) {
-      if (this.hasMaxStats(h)) {
+      if (this.hasTwoRows(h)) {
         this.maxStatsHover = enter ? h.name : null
       }
     },

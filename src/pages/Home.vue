@@ -37,20 +37,20 @@
         <label class="v2-label">{{ t.powerInLabel || 'Power in' }}</label>
         <div class="v2-toggle-group">
           <div
+            :class="['v2-toggle-opt', { active: powerUnit === 'ZH' }]"
+            @click="powerUnit = 'ZH'"
+          >ZH/s</div>
+          <div
             :class="['v2-toggle-opt', { active: powerUnit === 'EH' }]"
             @click="powerUnit = 'EH'"
           >EH/s</div>
-          <div
-            :class="['v2-toggle-opt', { active: powerUnit === 'PH' }]"
-            @click="powerUnit = 'PH'"
-          >PH/s</div>
         </div>
 
         <input
           type="number"
           class="v2-input"
           v-model.number="myPower"
-          :placeholder="powerUnit === 'EH' ? (t.powerPlaceholderEh || 'Your power (EH/s)') : (t.powerPlaceholderPh || 'Your power (PH/s)')"
+          :placeholder="powerUnit === 'ZH' ? (t.powerPlaceholderZh || 'Your power (ZH/s)') : (t.powerPlaceholderEh || 'Your power (EH/s)')"
           @blur="updateNetworkPower"
           style="margin-top: 0.4rem"
         />
@@ -171,6 +171,12 @@ export default {
   name: 'Home',
   inject: ['i18n'],
   data() {
+    // PH/s is no longer an option: move an old saved value to EH/s
+    if (localStorage.getItem('powerUnit') === 'PH') {
+      const ph = Number(localStorage.getItem('power'))
+      if (ph) localStorage.setItem('power', String(ph / 1000))
+      localStorage.setItem('powerUnit', 'EH')
+    }
     const savedLines = localStorage.getItem('networkLines')
     const defaultLines = [
       { symbol: "RLT", power: "0 Zh/s", reward: "0 RLT", blockTime: "10:01" },
@@ -285,7 +291,7 @@ export default {
     },
     computeForLine(data) {
       const myPowerVal = this.myPower || 0
-      const myPowerHs = myPowerVal * (this.powerUnit === 'EH' ? 1e18 : 1e15)
+      const myPowerHs = myPowerVal * (this.powerUnit === 'ZH' ? 1e21 : 1e18)
 
       const [powerValueStr, powerUnit] = data.power.split(' ')
       const netPowerHs = convertirAHs(parseFloat(powerValueStr) || 0, powerUnit || '')

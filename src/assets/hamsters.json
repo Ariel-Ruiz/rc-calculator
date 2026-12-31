@@ -13,7 +13,7 @@
         "value": 10
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Guile",
@@ -29,7 +29,7 @@
         "value": 5
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Big Daddy",
@@ -45,7 +45,7 @@
         "value": -50
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "The Dracula",
@@ -61,7 +61,7 @@
         "value": 30
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "The Hamster",
@@ -72,7 +72,7 @@
       "luck": 20
     },
     "abilities": [],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Naughty Claus",
@@ -88,7 +88,7 @@
         "value": 10
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Uncle",
@@ -104,7 +104,7 @@
         "value": 50
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Birthday Bob",
@@ -120,7 +120,7 @@
         "value": -4
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Valkirita",
@@ -136,7 +136,7 @@
         "value": -50
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Banjo Walker",
@@ -152,7 +152,7 @@
         "value": 30
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Dusty McUncle",
@@ -168,11 +168,11 @@
         "value": 40
       },
       {
-        "type": "back_to_work",
+        "type": "overtime_duty",
         "value": 25
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Mamita",
@@ -197,7 +197,7 @@
         "value2": 20
       }
     ],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Plague Dancer",
@@ -217,11 +217,16 @@
         "value": -40
       }
     ],
-    "ultimate": "x3-5 chests if survives"
+    "ultimate": {
+      "name": "Chests Multiplier",
+      "type": "chests_multiplier",
+      "value": 5
+    }
   },
   {
     "name": "Anomaly",
     "img": "hamsters/anomaly.gif",
+    "boostStatsTotal": 450,
     "baseStats": {
       "hp": 60,
       "str": 60,
@@ -237,7 +242,12 @@
         "value": -20
       }
     ],
-    "ultimate": "All stats to 100"
+    "ultimate": {
+      "name": "Boost Mode",
+      "type": "boost_mode",
+      "value": 150,
+      "charge": 12
+    }
   },
   {
     "name": "Lord Hexron",
@@ -257,7 +267,11 @@
         "value": -50
       }
     ],
-    "ultimate": "Crypto reward if survives"
+    "ultimate": {
+      "name": "Crypto Chest",
+      "type": "crypto_chest",
+      "charge": 24
+    }
   },
   {
     "name": "Sir Catch-a-Lot",
@@ -269,7 +283,7 @@
     },
     "abilities": [
       {
-        "type": "back_to_work",
+        "type": "overtime_duty",
         "value": 25
       },
       {
@@ -277,7 +291,12 @@
         "value": 30
       }
     ],
-    "ultimate": "x3-5 chests if survives"
+    "ultimate": {
+      "name": "Chests Multiplier",
+      "type": "chests_multiplier",
+      "value": 5,
+      "charge": 30
+    }
   },
   {
     "name": "Lucky Red",
@@ -298,7 +317,11 @@
         "value2": 5
       }
     ],
-    "ultimate": "Guaranteed survival"
+    "ultimate": {
+      "name": "Sure Win",
+      "type": "sure_win",
+      "charge": 30
+    }
   },
   {
     "name": "Partello",
@@ -310,15 +333,20 @@
     },
     "abilities": [
       {
+        "type": "common_parts_chest",
+        "value": 1
+      },
+      {
         "type": "experience",
         "value": 30
       }
     ],
-    "ultimate": "Extra common parts if survives"
+    "ultimate": null
   },
   {
     "name": "Kitsumi",
     "img": "hamsters/kitsumi.gif",
+    "boostStatsTotal": 450,
     "baseStats": {
       "hp": 90,
       "str": 40,
@@ -331,15 +359,19 @@
       },
       {
         "type": "remote_bonus",
-        "value": 2,
-        "formula": "(str+hp+luck)*2%"
+        "value": 2
       }
     ],
-    "ultimate": "Smart Study: no cooldown, +1 skill point on success"
+    "ultimate": {
+      "name": "Smart Study",
+      "type": "smart_study",
+      "charge": 24
+    }
   },
   {
     "name": "Hammy Hooks",
     "img": "hamsters/hammy-hooks.gif",
+    "boostStatsTotal": 450,
     "baseStats": {
       "hp": 80,
       "str": 80,
@@ -355,12 +387,16 @@
         "value": -50
       },
       {
-        "type": "remote_bonus",
-        "value": 2,
-        "formula": "(str+hp+luck)*2%"
+        "type": "remote_power",
+        "value": 5
       }
     ],
-    "ultimate": "Boost mode: all stats to 100"
+    "ultimate": {
+      "name": "Boost Mode",
+      "type": "boost_mode",
+      "value": 150,
+      "charge": 12
+    }
   },
   {
     "name": "Mr. Jack",
@@ -371,7 +407,7 @@
       "luck": 15
     },
     "abilities": [],
-    "ultimate": ""
+    "ultimate": null
   },
   {
     "name": "Uncle'Azoth",
@@ -381,13 +417,98 @@
       "str": 85,
       "luck": 60
     },
-    "abilities": [
-      {
-        "type": "x3_passive",
-        "value": 3
-      }
-    ],
-    "ultimate": "Loot Conversion: 24 Points"
+    "abilities": [],
+    "ultimate": {
+      "name": "Loot Conversion",
+      "type": "loot_conversion",
+      "charge": 24
+    },
+    "builder": [
+      [
+        [
+          {
+            "type": "extra_rewards",
+            "values": [
+              20,
+              25,
+              35,
+              45,
+              65,
+              75
+            ]
+          }
+        ],
+        [
+          {
+            "type": "buyback_discount",
+            "values": [
+              -20,
+              -25,
+              -35,
+              -45,
+              -65,
+              -75
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "expedition_time",
+            "values": [
+              -10,
+              -20,
+              -30,
+              -40,
+              -50,
+              -60
+            ]
+          }
+        ],
+        [
+          {
+            "type": "rest",
+            "values": [
+              -7.5,
+              -15,
+              -22.5,
+              -30,
+              -37.5,
+              -45
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "remote_bonus",
+            "values": [
+              1,
+              1.5,
+              1.75,
+              2,
+              2.25,
+              2.5
+            ]
+          }
+        ],
+        [
+          {
+            "type": "remote_power",
+            "values": [
+              3,
+              4,
+              4.5,
+              5,
+              5.5,
+              6
+            ]
+          }
+        ]
+      ]
+    ]
   },
   {
     "name": "Goodncle",
@@ -407,7 +528,12 @@
         "value": -50
       }
     ],
-    "ultimate": "Chests Multiplier x3/5/30: 24 Points"
+    "ultimate": {
+      "name": "Chests Multiplier",
+      "type": "chests_multiplier",
+      "value": 5,
+      "charge": 30
+    }
   },
   {
     "name": "Badncle",
@@ -427,7 +553,12 @@
         "value": -50
       }
     ],
-    "ultimate": "Chests Multiplier x3/5/30: 24 Points"
+    "ultimate": {
+      "name": "Chests Multiplier",
+      "type": "chests_multiplier",
+      "value": 5,
+      "charge": 30
+    }
   },
   {
     "name": "Joga Bonito",
@@ -439,23 +570,23 @@
     },
     "abilities": [
       {
-        "type": "speed_ups_chest",
-        "value": 1
-      },
-      {
         "type": "extra_rewards",
         "value": 15
       },
       {
-        "type": "survive",
-        "value": 5
+        "type": "expedition_time",
+        "value": -15
       },
       {
-        "type": "rest",
-        "value": -15
+        "type": "survive",
+        "value": 5
       }
     ],
-    "ultimate": "Speed Up Items: Up to 500 per Ultimate Expedition"
+    "ultimate": {
+      "name": "Speed Ups Chest",
+      "type": "speed_ups_chest",
+      "charge": 3
+    }
   },
   {
     "name": "Eliza Bit",
@@ -480,23 +611,113 @@
         "value2": 20
       }
     ],
-    "ultimate": "High Risk High Reward: 2x rewards, 1.5x duration, skip rest. 24 Points"
+    "ultimate": {
+      "name": "High Risk High Reward",
+      "type": "high_risk",
+      "charge": 24
+    }
   },
   {
     "name": "Captain Jack Pot",
     "img": "hamsters/captain-jack-pot.png",
+    "boostStatsTotal": 450,
     "baseStats": {
       "hp": 65,
       "str": 60,
       "luck": 95
     },
-    "abilities": [
-      {
-        "type": "survive",
-        "value": 10
-      }
-    ],
-    "ultimate": "Smart Study: no cooldown, +1 skill point on success. Abilities Builder: choose 3 passive abilities. 24 Points"
+    "abilities": [],
+    "ultimate": {
+      "name": "Smart Study",
+      "type": "smart_study",
+      "charge": 24
+    },
+    "builder": [
+      [
+        [
+          {
+            "type": "rest_relay",
+            "values": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        [
+          {
+            "type": "charge_relay",
+            "values": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "survive",
+            "values": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        [
+          {
+            "type": "buyback_discount",
+            "values": [
+              -20,
+              -25,
+              -30,
+              -35,
+              -40,
+              -50
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "remote_power",
+            "values": [
+              3,
+              4,
+              4.5,
+              5,
+              5.5,
+              6
+            ]
+          }
+        ],
+        [
+          {
+            "type": "remote_bonus",
+            "values": [
+              1,
+              1.5,
+              1.75,
+              2,
+              2.25,
+              2.5
+            ]
+          }
+        ]
+      ]
+    ]
   },
   {
     "name": "Davy Coins",
@@ -520,7 +741,11 @@
         "value": 1
       }
     ],
-    "ultimate": "Pirate Luck x3: triple expedition rewards"
+    "ultimate": {
+      "name": "Pirate Luck",
+      "type": "pirate_luck",
+      "charge": 24
+    }
   },
   {
     "name": "Gordon Hamzy",
@@ -532,23 +757,23 @@
     },
     "abilities": [
       {
-        "type": "hamsters_chest",
-        "value": 1
-      },
-      {
-        "type": "expedition_time",
-        "value": -15
-      },
-      {
         "type": "survive",
         "value": 10
       },
       {
         "type": "overtime_duty",
         "value": 15
+      },
+      {
+        "type": "expedition_time",
+        "value": -15
       }
     ],
-    "ultimate": "Hamsters Chest: your personal Hamster printer"
+    "ultimate": {
+      "name": "Hamsters Chest",
+      "type": "hamsters_chest",
+      "charge": 100
+    }
   },
   {
     "name": "GFeast",
@@ -560,7 +785,84 @@
       "luck": 95
     },
     "abilities": [],
-    "ultimate": "Remote Power: adds temporary room power (Miner Power x5, not multiplied by room bonus) while on Expedition. 24 Points. 3rd Gen Ability Builder: 3 slots of buff/debuff trade-offs (Loot/Relax, Expedition Time/Survive, Games Boost/Buyback)"
+    "ultimate": {
+      "name": "Remote Power",
+      "type": "remote_power",
+      "value": 5,
+      "charge": 24
+    },
+    "surviveVariants": [
+      10,
+      -10
+    ],
+    "builder": [
+      [
+        [
+          {
+            "type": "extra_rewards",
+            "value": 50
+          },
+          {
+            "type": "rest",
+            "value": 25
+          }
+        ],
+        [
+          {
+            "type": "rest",
+            "value": -50
+          },
+          {
+            "type": "extra_rewards",
+            "value": -25
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "survive",
+            "value": 10
+          },
+          {
+            "type": "expedition_time",
+            "value": 25
+          }
+        ],
+        [
+          {
+            "type": "expedition_time",
+            "value": -25
+          },
+          {
+            "type": "survive",
+            "value": -10
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "games_boost",
+            "value": 200
+          },
+          {
+            "type": "buyback_discount",
+            "value": 25
+          }
+        ],
+        [
+          {
+            "type": "buyback_discount",
+            "value": -60
+          },
+          {
+            "type": "games_boost",
+            "value": -50
+          }
+        ]
+      ]
+    ]
   },
   {
     "name": "SOLaire",
@@ -584,7 +886,24 @@
         "value": 5
       }
     ],
-    "ultimate": "Chests Multiplier (Overcharged, 3 Tiers): triple expedition rewards. Tier I 3 rewards x3 (18 pts), Tier II 5 rewards x3 (24 pts), Tier III 8 rewards x3 (30 pts). First time starts fully charged at Tier III. Part of The Night Shift Set."
+    "ultimate": {
+      "name": "Chests Multiplier",
+      "type": "chests_multiplier",
+      "tiers": [
+        {
+          "value": 3,
+          "charge": 18
+        },
+        {
+          "value": 5,
+          "charge": 24
+        },
+        {
+          "value": 8,
+          "charge": 30
+        }
+      ]
+    }
   },
   {
     "name": "Lady Minerra",
@@ -608,6 +927,546 @@
         "value": -50
       }
     ],
-    "ultimate": "Loot Conversion (Overcharged, 3 Tiers): convert expedition rewards into RLT. Tier I 2 rewards (24 pts), Tier II 3 rewards (30 pts), Tier III 5 rewards (36 pts). First time starts fully charged at Tier III. Keep It Going removes rest after a successful Expedition (triple rest on failure). Part of The Night Shift Set."
+    "ultimate": {
+      "name": "Loot Conversion",
+      "type": "loot_conversion",
+      "tiers": [
+        {
+          "value": 2,
+          "charge": 24
+        },
+        {
+          "value": 3,
+          "charge": 30
+        },
+        {
+          "value": 5,
+          "charge": 36
+        }
+      ]
+    }
+  },
+  {
+    "name": "Cuscuz",
+    "img": "hamsters/cuscuz.gif",
+    "maxed": true,
+    "baseStats": {
+      "hp": 90,
+      "str": 75,
+      "luck": 90
+    },
+    "surviveVariants": [
+      8,
+      -8
+    ],
+    "abilities": [],
+    "ultimate": {
+      "name": "Remote Bonus",
+      "type": "remote_bonus",
+      "value": 2,
+      "charge": 24
+    },
+    "builder": [
+      [
+        [
+          {
+            "type": "extra_rewards",
+            "value": 60
+          },
+          {
+            "type": "rest",
+            "value": 20
+          }
+        ],
+        [
+          {
+            "type": "rest",
+            "value": -45
+          },
+          {
+            "type": "extra_rewards",
+            "value": -30
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "survive",
+            "value": 8
+          },
+          {
+            "type": "expedition_time",
+            "value": 30
+          }
+        ],
+        [
+          {
+            "type": "expedition_time",
+            "value": -30
+          },
+          {
+            "type": "survive",
+            "value": -8
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "games_boost",
+            "value": 220
+          },
+          {
+            "type": "buyback_discount",
+            "value": 20
+          }
+        ],
+        [
+          {
+            "type": "buyback_discount",
+            "value": -50
+          },
+          {
+            "type": "games_boost",
+            "value": -60
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "Jack O'Mine",
+    "img": "hamsters/jack-omine.gif",
+    "baseStats": {
+      "hp": 70,
+      "str": 60,
+      "luck": 90
+    },
+    "abilities": [
+      {
+        "type": "skip_rest_chest",
+        "value": 1
+      },
+      {
+        "type": "influencer",
+        "value": 150,
+        "value2": 20
+      },
+      {
+        "type": "overtime_duty",
+        "value": 25
+      }
+    ],
+    "ultimate": {
+      "name": "Extra Loot",
+      "type": "extra_loot",
+      "tiers": [
+        {
+          "value": 25,
+          "charge": 18
+        },
+        {
+          "value": 50,
+          "charge": 24
+        },
+        {
+          "value": 75,
+          "charge": 30
+        }
+      ]
+    }
+  },
+  {
+    "name": "Chillz",
+    "img": "hamsters/chillz.gif",
+    "boostStatsTotal": 450,
+    "baseStats": {
+      "hp": 75,
+      "str": 35,
+      "luck": 65
+    },
+    "abilities": [
+      {
+        "type": "season_xp_chest",
+        "value": 1
+      },
+      {
+        "type": "rest",
+        "value": -40
+      },
+      {
+        "type": "experience",
+        "value": 40
+      }
+    ],
+    "ultimate": {
+      "name": "Boost Mode",
+      "type": "boost_mode",
+      "value": 150,
+      "charge": 24
+    }
+  },
+  {
+    "name": "BB Smoke",
+    "img": "hamsters/bb-smoke.gif",
+    "baseStats": {
+      "hp": 50,
+      "str": 70,
+      "luck": 90
+    },
+    "abilities": [
+      {
+        "type": "speed_up_walk",
+        "value": 0.5
+      },
+      {
+        "type": "extra_rewards",
+        "value": 25
+      },
+      {
+        "type": "overtime_duty",
+        "value": 20
+      }
+    ],
+    "ultimate": {
+      "name": "Remote Power",
+      "type": "remote_power",
+      "tiers": [
+        {
+          "value": 4,
+          "charge": 20
+        },
+        {
+          "value": 5,
+          "charge": 30
+        },
+        {
+          "value": 7,
+          "charge": 42
+        }
+      ]
+    }
+  },
+  {
+    "name": "Homie Hamtana",
+    "img": "hamsters/homie-hamtana.gif",
+    "maxed": false,
+    "baseStats": {
+      "hp": 65,
+      "str": 85,
+      "luck": 85
+    },
+    "surviveVariants": [
+      8,
+      0
+    ],
+    "abilities": [],
+    "ultimate": {
+      "name": "Rest Relay",
+      "type": "rest_relay",
+      "tiers": [
+        {
+          "value": 10,
+          "charge": 24
+        },
+        {
+          "value": 12,
+          "charge": 30
+        },
+        {
+          "value": 16,
+          "charge": 36
+        }
+      ]
+    },
+    "builder": [
+      [
+        [
+          {
+            "type": "rlt_walk",
+            "values": [
+              0.15,
+              0.2,
+              0.25,
+              0.3,
+              0.35,
+              0.5
+            ]
+          }
+        ],
+        [
+          {
+            "type": "speed_up_walk",
+            "values": [
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "survive",
+            "values": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        [
+          {
+            "type": "buyback_discount",
+            "values": [
+              -25,
+              -30,
+              -35,
+              -40,
+              -50,
+              -60
+            ]
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "expedition_time",
+            "values": [
+              -10,
+              -20,
+              -30,
+              -40,
+              -50,
+              -60
+            ]
+          }
+        ],
+        [
+          {
+            "type": "rest",
+            "values": [
+              -7.5,
+              -15,
+              -22.5,
+              -30,
+              -37.5,
+              -45
+            ]
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "Frosty",
+    "img": "hamsters/frosty.gif",
+    "baseStats": {
+      "hp": 15,
+      "str": 35,
+      "luck": 50
+    },
+    "abilities": [
+      {
+        "type": "experience",
+        "value": 50
+      },
+      {
+        "type": "overtime_duty",
+        "value": 15
+      }
+    ],
+    "ultimate": {
+      "name": "Common Parts Chest",
+      "type": "common_parts_chest",
+      "charge": 24
+    }
+  },
+  {
+    "name": "Deerham",
+    "img": "hamsters/deerham.gif",
+    "baseStats": {
+      "hp": 40,
+      "str": 60,
+      "luck": 80
+    },
+    "abilities": [
+      {
+        "type": "season_xp_chest",
+        "value": 1
+      },
+      {
+        "type": "local_expert",
+        "value": 1
+      },
+      {
+        "type": "expedition_time",
+        "value": -25
+      }
+    ],
+    "ultimate": {
+      "name": "Chests Multiplier",
+      "type": "chests_multiplier",
+      "tiers": [
+        {
+          "value": 3,
+          "charge": 18
+        },
+        {
+          "value": 5,
+          "charge": 24
+        },
+        {
+          "value": 8,
+          "charge": 30
+        }
+      ]
+    }
+  },
+  {
+    "name": "Hamageddon",
+    "img": "hamsters/hamageddon.gif",
+    "maxed": true,
+    "baseStats": {
+      "hp": 90,
+      "str": 100,
+      "luck": 60
+    },
+    "surviveVariants": [
+      8,
+      -8
+    ],
+    "abilities": [],
+    "ultimate": {
+      "name": "Rest Skipper",
+      "type": "rest_skipper",
+      "tiers": [
+        {
+          "value": 3,
+          "charge": 20
+        },
+        {
+          "value": 8,
+          "charge": 30
+        },
+        {
+          "value": 20,
+          "charge": 42
+        }
+      ]
+    },
+    "builder": [
+      [
+        [
+          {
+            "type": "lucky_haul",
+            "value": 5,
+            "chance": 10
+          }
+        ],
+        [
+          {
+            "type": "lucky_haul",
+            "value": 45,
+            "chance": 1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "extra_rewards",
+            "value": 50
+          },
+          {
+            "type": "rest",
+            "value": 25
+          }
+        ],
+        [
+          {
+            "type": "rest",
+            "value": -50
+          },
+          {
+            "type": "extra_rewards",
+            "value": -30
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "survive",
+            "value": 8
+          },
+          {
+            "type": "expedition_time",
+            "value": 30
+          }
+        ],
+        [
+          {
+            "type": "expedition_time",
+            "value": -30
+          },
+          {
+            "type": "survive",
+            "value": -8
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "Krampus",
+    "img": "hamsters/krampus.gif",
+    "baseStats": {
+      "hp": 75,
+      "str": 55,
+      "luck": 90
+    },
+    "abilities": [
+      {
+        "type": "lucky_charge",
+        "value": 15
+      },
+      {
+        "type": "remote_bonus",
+        "value": 2
+      },
+      {
+        "type": "influencer",
+        "value": 150,
+        "value2": 25
+      }
+    ],
+    "ultimate": {
+      "name": "Fast Track",
+      "type": "fast_track",
+      "tiers": [
+        {
+          "value": 50,
+          "charge": 18
+        },
+        {
+          "value": 75,
+          "charge": 24
+        },
+        {
+          "value": 90,
+          "charge": 30
+        }
+      ]
+    }
   }
 ]

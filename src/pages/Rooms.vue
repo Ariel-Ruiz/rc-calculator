@@ -156,8 +156,8 @@
             <div class="rooms-raw-power-bar">
               <span class="rooms-raw-power-text">{{ t.rooms?.miners_power }}: {{ formatPower(rawPower) }}</span>
               <div class="rooms-undo-redo">
-                <button @click="undo" :disabled="historyIndex <= 0" :title="t.rooms?.undo">&#8630;</button>
-                <button @click="redo" :disabled="historyIndex >= history.length - 1" :title="t.rooms?.redo">&#8631;</button>
+                <button @click="undo" :disabled="historyIndex <= 0" :aria-label="t.rooms?.undo" v-tip="t.rooms?.undo">&#8630;</button>
+                <button @click="redo" :disabled="historyIndex >= history.length - 1" :aria-label="t.rooms?.redo" v-tip="t.rooms?.redo">&#8631;</button>
               </div>
             </div>
           </div>
@@ -446,6 +446,7 @@
                 :placeholder="t.rooms?.search"
                 v-model="minerSearch"
               />
+              <button v-if="!burningMode" class="rooms-list-btn" @click="showAddModal = 'miners'">{{ t.rooms?.add }}</button>
               <div class="rooms-sort-wrapper">
                 <button class="rooms-list-btn" @click="showMinerSort = !showMinerSort">{{ t.rooms?.sort }}</button>
                 <div v-if="showMinerSort" class="rooms-sort-menu">
@@ -531,7 +532,7 @@
                     target="_blank"
                     rel="noopener"
                     class="rooms-list-card-sellable-link"
-                    :title="t.rooms?.sell_on_rollercoin || 'Sell on RollerCoin'"
+                    v-tip="t.rooms?.sell_on_rollercoin || 'Sell on RollerCoin'"
                     @click.stop
                     @mousedown.stop
                   >
@@ -541,7 +542,7 @@
                     v-else
                     :src="noSellableIconUrl"
                     alt="not sellable"
-                    :title="t.rooms?.filter_not_sellable || 'Not sellable'"
+                    v-tip="t.rooms?.filter_not_sellable || 'Not sellable'"
                     class="rooms-list-card-sellable"
                   />
                   <span class="rooms-list-card-quantity">{{ (miner.cells || 1) === 1 ? '1 cell' : '2 cells' }}</span>
@@ -587,7 +588,7 @@
                     </div>
                   </template>
                   <template v-else>
-                    <div class="rooms-list-card-name" :title="getCleanName(miner.name)">{{ getCleanName(miner.name) }}</div>
+                    <div class="rooms-list-card-name" v-tip.clip="getCleanName(miner.name)">{{ getCleanName(miner.name) }}</div>
                     <!-- Marked in burn mode: the +/- stepper takes the power|bonus + ratio slot -->
                     <div v-if="burningMode && isBurnMarked(miner, 'L')" class="rooms-burn-stepper" @click.stop @mousedown.stop>
                       <button class="rooms-burn-step-btn" @click="changeBurnQty(miner, 'L', -1, $event)">-</button>
@@ -768,7 +769,7 @@
                   </div>
                 </div>
                 <div class="rooms-list-card-info">
-                  <div class="rooms-list-card-name" :title="rack.name">{{ rack.name }}</div>
+                  <div class="rooms-list-card-name" v-tip.clip="rack.name">{{ rack.name }}</div>
                   <div v-if="rack.bonus > 0" class="rooms-list-card-stats">
                     <span class="rooms-list-card-bonus">{{ rack.bonus }}%</span>
                   </div>
@@ -903,7 +904,7 @@
 
     <!-- Add miners/racks modal -->
     <div v-if="showAddModal" class="rooms-modal-overlay" @click="closeAddModal">
-      <div class="rooms-add-modal" @click.stop>
+      <div :class="['rooms-add-modal', { 'rooms-add-modal-miners': showAddModal === 'miners' }]" @click.stop>
         <button class="rooms-modal-close" @click="closeAddModal">&times;</button>
         <div class="rooms-add-modal-title">{{ showAddModal === 'miners' ? t.rooms?.add_miners_title : t.rooms?.add_racks_title }}</div>
         <div class="rooms-add-controls">
@@ -929,27 +930,56 @@
             </div>
           </div>
         </div>
-        <div class="rooms-add-grid">
+        <div v-if="showAddModal === 'miners'" class="rooms-add-levels">
+          <button
+            v-for="lvl in catalogLevels"
+            :key="lvl.value"
+            :class="['rooms-filter-seg-btn', { active: addModalLevel === lvl.value }]"
+            @click="addModalLevel = lvl.value"
+          ><img v-if="lvl.icon" :src="lvl.icon" alt="" class="rooms-add-level-icon" />{{ lvl.label }}</button>
+        </div>
+        <div ref="addGrid" class="rooms-add-grid">
           <!-- MINERS -->
           <template v-if="showAddModal === 'miners'">
             <div
-              v-for="miner in addModalFilteredMiners"
-              :key="miner.id"
-              :class="['rooms-add-card', { selected: addModalSelected[miner.id] }]"
-              @click="toggleAddSelect(miner.id)"
+              v-for="miner in addModalPageMiners"
+              :key="miner.key"
+              :class="['rooms-add-card', { selected: addModalSelected[miner.key] }]"
+              @click="toggleAddSelect(miner.key)"
             >
+              <span class="rooms-add-card-cells">{{ miner.cells === 1 ? '1 cell' : '2 cells' }}</span>
               <div class="rooms-add-card-img-area">
-                <img :src="getAssetUrl('miner/' + miner.filename)" :alt="miner.name" class="rooms-add-card-img" />
+                <div class="rooms-list-card-miner-row">
+                  <img :src="getAssetUrl('miner/' + miner.filename)" :alt="miner.name" loading="lazy" class="rooms-list-card-miner-img" />
+                  <div class="rooms-list-card-badges">
+                    <img v-if="miner.level > 1" :src="getCatalogLevelIcon(miner.level)" alt="level" class="badge-icon" />
+                    <img v-if="miner.setName" :src="getAssetUrl('others/set.png')" alt="set" class="badge-icon" />
+                  </div>
+                </div>
               </div>
               <div class="rooms-add-card-info">
-                <div class="rooms-add-card-name">{{ miner.name }}</div>
+                <div class="rooms-add-card-name" v-tip="miner.name">{{ miner.baseName }}</div>
                 <div class="rooms-add-card-stats">
                   <span>{{ miner.power }}</span>
                   <span class="rooms-list-card-sep">|</span>
                   <span class="rooms-list-card-bonus">{{ miner.bonus }}%</span>
                 </div>
               </div>
+              <div v-if="addModalSelected[miner.key]" class="rooms-add-card-qty" @click.stop>
+                <button class="rooms-add-qty-btn" @click="changeAddQty(miner.key, -1)">-</button>
+                <input
+                  type="number"
+                  min="1"
+                  max="500"
+                  class="rooms-add-qty-input"
+                  :value="addModalSelected[miner.key]"
+                  @input="setAddQty(miner.key, $event)"
+                  @blur="$event.target.value = addModalSelected[miner.key] || 1"
+                />
+                <button class="rooms-add-qty-btn" @click="changeAddQty(miner.key, 1)">+</button>
+              </div>
             </div>
+            <div v-if="addModalFilteredMiners.length === 0" class="rooms-add-empty">{{ t.rooms?.no_results }}</div>
           </template>
           <!-- RACKS -->
           <template v-else>
@@ -986,13 +1016,22 @@
             </div>
           </template>
         </div>
+        <!-- Pagination (miners) -->
+        <div v-if="showAddModal === 'miners'" class="rooms-add-pager">
+          <button class="rooms-list-btn" :disabled="addModalPage <= 1" @click="goAddPage(1)">&laquo;</button>
+          <button class="rooms-list-btn" :disabled="addModalPage <= 1" @click="goAddPage(addModalPage - 1)">&lsaquo;</button>
+          <span class="rooms-add-pager-info">{{ addModalPage }} / {{ addModalPages }}</span>
+          <button class="rooms-list-btn" :disabled="addModalPage >= addModalPages" @click="goAddPage(addModalPage + 1)">&rsaquo;</button>
+          <button class="rooms-list-btn" :disabled="addModalPage >= addModalPages" @click="goAddPage(addModalPages)">&raquo;</button>
+          <span class="rooms-add-pager-total">{{ formatNumber(addModalFilteredMiners.length) }} {{ t.rooms?.burning_miners }}</span>
+        </div>
         <!-- Action buttons -->
         <div class="rooms-add-actions">
           <button
             :class="['rooms-add-confirm-btn', { disabled: !hasAddSelection }]"
             :disabled="!hasAddSelection"
             @click="confirmAddModal"
-          >{{ t.rooms?.add }}</button>
+          >{{ t.rooms?.add }}<template v-if="hasAddSelection"> ({{ addSelectionCount }})</template></button>
           <button class="rooms-add-cancel-btn" @click="closeAddModal">{{ t.rooms?.cancel }}</button>
         </div>
       </div>
@@ -1233,6 +1272,8 @@ const roomSkinImages = import.meta.glob('../assets/rooms/*.png', { eager: true }
 // Import all how-it-works images
 const hiwImages = import.meta.glob('../assets/rooms/howitworks/*.png', { eager: true })
 
+const ADD_PAGE_SIZE = 48
+
 // Room layouts: true = rack slot, false = empty
 // Desktop: 8 columns × 3 rows
 // Room 1 (special):
@@ -1345,6 +1386,8 @@ export default {
       addModalSearch: '',
       addModalSelected: {},
       addModalSortBy: 'power-desc',
+      addModalLevel: 'all',
+      addModalPage: 1,
       showAddSort: false,
       confirmDeactivateRoom: null,
       showClearConfirm: false,
@@ -1406,7 +1449,10 @@ export default {
     },
     manualMode() {
       this.cancelManualAdd()
-    }
+    },
+    addModalSearch() { this.goAddPage(1) },
+    addModalLevel() { this.goAddPage(1) },
+    addModalSortBy() { this.goAddPage(1) }
   },
   computed: {
     t() {
@@ -1576,21 +1622,67 @@ export default {
         default: return list
       }
     },
-    addModalFilteredMiners() {
-      const search = this.addModalSearch.toLowerCase()
-      const already = new Set(this.loadedMiners.map(m => m.minerId || m.name))
-      const list = this.miners.filter(m => {
-        if (already.has(m.id)) return false
-        if (search && !m.name.toLowerCase().includes(search)) return false
-        return true
+    // Every miner at every level (base + merges.json levels, 7 = legacy)
+    minerCatalog() {
+      const prefixes = { 2: 'Uncommon', 3: 'Rare', 4: 'Epic', 5: 'Legendary', 6: 'Unreal', 7: 'Legacy' }
+      const list = []
+      this.miners.forEach(m => {
+        const push = (level, power, bonus) => {
+          const name = prefixes[level] ? `${prefixes[level]} ${m.name}` : m.name
+          list.push({
+            key: `${m.id}:${level}`,
+            minerId: m.id,
+            level,
+            name,
+            baseName: m.name,
+            search: this.normalizeApostrophes(name).toLowerCase(),
+            power,
+            ghs: this.parsePowerToGhs(power),
+            bonus: String(parseFloat(bonus) || 0),
+            cells: m.cells || 2,
+            filename: m.filename,
+            isSet: m.is_set || false,
+            setName: this.getMinerSetName({ name })
+          })
+        }
+        push(1, m.power, m.bonus)
+        const merged = this.mergesByBaseId[m.id]
+        if (merged) merged.merges.forEach(mg => push(mg.level, this.formatPower(parseFloat(mg.power) || 0), mg.bonus))
       })
+      return Object.freeze(list.map(Object.freeze))
+    },
+    catalogLevels() {
+      const names = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Unreal', 'Legacy']
+      return [
+        { value: 'all', label: this.t.rooms?.filter_all || 'All', icon: null },
+        ...names.map((label, i) => ({ value: i + 1, label, icon: i > 0 ? this.getCatalogLevelIcon(i + 1) : null }))
+      ]
+    },
+    addModalFilteredMiners() {
+      if (this.showAddModal !== 'miners') return []
+      const words = this.normalizeApostrophes(this.addModalSearch).toLowerCase().split(/\s+/).filter(Boolean)
+      const list = this.minerCatalog.filter(m =>
+        (this.addModalLevel === 'all' || m.level === this.addModalLevel) &&
+        words.every(w => m.search.includes(w))
+      )
       switch (this.addModalSortBy) {
-        case 'power-desc': return list.sort((a, b) => this.parsePowerToGhs(b.power) - this.parsePowerToGhs(a.power))
-        case 'power-asc': return list.sort((a, b) => this.parsePowerToGhs(a.power) - this.parsePowerToGhs(b.power))
-        case 'bonus-desc': return list.sort((a, b) => (b.bonus || 0) - (a.bonus || 0))
-        case 'bonus-asc': return list.sort((a, b) => (a.bonus || 0) - (b.bonus || 0))
+        case 'power-desc': return list.sort((a, b) => b.ghs - a.ghs)
+        case 'power-asc': return list.sort((a, b) => a.ghs - b.ghs)
+        // Equal bonus: strongest miner first
+        case 'bonus-desc': return list.sort((a, b) => b.bonus - a.bonus || b.ghs - a.ghs)
+        case 'bonus-asc': return list.sort((a, b) => a.bonus - b.bonus || b.ghs - a.ghs)
         default: return list
       }
+    },
+    addModalPages() {
+      return Math.max(1, Math.ceil(this.addModalFilteredMiners.length / ADD_PAGE_SIZE))
+    },
+    addModalPageMiners() {
+      const start = (this.addModalPage - 1) * ADD_PAGE_SIZE
+      return this.addModalFilteredMiners.slice(start, start + ADD_PAGE_SIZE)
+    },
+    addSelectionCount() {
+      return Object.values(this.addModalSelected).reduce((sum, qty) => sum + qty, 0)
     },
     addModalFilteredRacks() {
       const search = this.addModalSearch.toLowerCase()
@@ -2642,8 +2734,21 @@ export default {
         this.$set(this.addModalSelected, id, newVal)
       }
     },
+    setAddQty(key, e) {
+      const qty = parseInt(e.target.value)
+      if (qty >= 1) this.$set(this.addModalSelected, key, Math.min(500, qty))
+    },
+    goAddPage(page) {
+      this.addModalPage = Math.min(Math.max(1, page), this.addModalPages)
+      if (this.$refs.addGrid) this.$refs.addGrid.scrollTop = 0
+    },
+    getCatalogLevelIcon(level) {
+      return this.getAssetUrl(level === 7 ? 'others/legacy.png' : `others/level_${level}.png`)
+    },
     closeAddModal() {
       this.showAddModal = null
+      this.addModalLevel = 'all'
+      this.addModalPage = 1
       this.addModalSearch = ''
       this.addModalSelected = {}
       this.addModalSortBy = 'power-desc'
@@ -2651,25 +2756,29 @@ export default {
     },
     confirmAddModal() {
       if (this.showAddModal === 'miners') {
-        let uidCounter = Date.now()
-        for (const minerId in this.addModalSelected) {
-          const qty = this.addModalSelected[minerId]
-          const dbMiner = this.miners.find(m => m.id === minerId)
-          if (!dbMiner) continue
-          // Count how many of this miner already exist
-          const currentQty = this.loadedMiners.filter(m => m.minerId === minerId).length
-          const toAdd = Math.max(0, qty - currentQty)
-          for (let k = 0; k < toAdd; k++) {
+        let uidCounter = this.loadedMiners.reduce((max, m) => Math.max(max, m.uid + 1), Date.now())
+        const catalog = new Map(this.minerCatalog.map(m => [m.key, m]))
+        for (const key in this.addModalSelected) {
+          const entry = catalog.get(key)
+          if (!entry) continue
+          // Same miner already owned: reuse its exact name/power/bonus text, since duplicates
+          // are detected by that text and must count their bonus only once
+          const owned = this.loadedMiners.find(m =>
+            m.minerId === entry.minerId &&
+            Math.abs(this.parsePowerToGhs(m.power) - entry.ghs) <= entry.ghs * 0.005 &&
+            Math.abs((parseFloat(m.bonus) || 0) - entry.bonus) < 0.01
+          )
+          for (let k = 0; k < this.addModalSelected[key]; k++) {
             this.loadedMiners.push({
               uid: uidCounter++,
-              name: dbMiner.name,
-              power: dbMiner.power,
-              bonus: dbMiner.bonus,
-              isSet: dbMiner.is_set,
-              isLegacy: false,
-              minerId: dbMiner.id,
-              cells: dbMiner.cells || 1,
-              setName: (dbMiner.is_set && dbMiner.set) ? dbMiner.set : null,
+              name: owned ? owned.name : entry.name,
+              power: owned ? owned.power : entry.power,
+              bonus: owned ? owned.bonus : entry.bonus,
+              isSet: entry.isSet,
+              isLegacy: entry.level === 7,
+              minerId: entry.minerId,
+              cells: entry.cells,
+              setName: entry.setName,
               source: 'MANUAL',
               addedManually: true
             })
@@ -2860,7 +2969,7 @@ export default {
     },
     minerRatioLabel(miner) {
       const r = this.minerRatioValue(miner)
-      if (!isFinite(r)) return '—'
+      if (!isFinite(r)) return '-'
       return r < 10 ? r.toFixed(3) : r.toFixed(1)
     },
 
@@ -3097,7 +3206,7 @@ export default {
       const seen = new Set()
       const result = []
       for (const m of miners) {
-        const name = m.miner ? m.miner.name : null
+        const name = m._key
         if (name && seen.has(name)) continue
         if (name) seen.add(name)
         result.push(m)
@@ -3448,54 +3557,238 @@ export default {
       return { selected, ep: this._buildRackAssignment(rackConfigs, selected).ep }
     },
 
-    // Max raw power under the EP cap, modeling the real structure:
-    // EP = rawPower x (1 + sum(distinct bonus)/100). Duplicates add raw with ZERO extra
-    // bonus, so the optimum activates a set of distinct miners (paying their bonus once)
-    // then fills every cell with the highest-power copies that keep raw <= cap/(1+B/100).
-    // We grow the distinct set under several orderings (incl. bonus-ascending) and keep the
-    // best fill found. Rack/set bonus is ignored here (validated later by _buildRackAssignment).
+    // Max raw power under the EP cap: EP = raw x (1 + sum(distinct bonus)/100).
+    // Each miner type is a group: its bonus is paid once, its copies only add raw. Choosing a set of
+    // types D gives raw = min(best cell fill of D, cap / (1 + bonus(D)/100)), so the problem is which
+    // types are worth their bonus. Start from Lagrangian solutions (mu = raw price of 1% bonus,
+    // lam = raw price of a cell) and refine with add / drop / swap moves over whole types.
+    // Assumes racks without bonus (rack bonus only spends cap).
     _maxRawUnderEP(minerData, rackConfigs, maxPowerGhs) {
       const maxCells = rackConfigs.reduce((s, r) => s + r.size, 0)
       if (!maxPowerGhs || maxCells <= 0) {
         return this._greedySelectWithRacks(minerData, rackConfigs, maxPowerGhs, (a, b) => b.power - a.power)
       }
-      const groups = {}
+      const byKey = {}
       for (const m of minerData) {
-        const k = m.miner.name
-        if (!groups[k]) groups[k] = { power: m.power, bonus: m.bonus, cells: m.cells, items: [] }
-        groups[k].items.push(m)
+        if (!(m.power > 0) || m.power * (1 + m.bonus / 100) > maxPowerGhs) continue
+        if (!byKey[m._key]) byKey[m._key] = { power: m.power, bonus: m.bonus, cells: m.cells, items: [] }
+        byKey[m._key].items.push(m)
       }
-      const distinct = Object.values(groups)
-      const orderings = [
-        (a, b) => (b.power / b.cells) - (a.power / a.cells),
-        (a, b) => b.power - a.power,
-        (a, b) => (a.bonus - b.bonus) || (b.power - a.power),
-        (a, b) => (b.power / (b.bonus + 1)) - (a.power / (a.bonus + 1))
-      ]
-      let bestRaw = -1, bestSel = []
-      for (const ord of orderings) {
-        const sorted = [...distinct].sort(ord)
-        const D = []
-        let B = 0
-        for (const g of sorted) {
-          D.push(g)
-          B += g.bonus
-          const budget = maxPowerGhs / (1 + B / 100)
-          const fillGroups = D.slice().sort((a, b) => b.power - a.power)
-          let raw = 0, cells = 0
-          const sel = []
-          for (const x of fillGroups) {
-            if (cells >= maxCells) break
-            for (let i = 0; i < x.items.length; i++) {
-              if (cells + x.cells > maxCells) break
-              if (raw + x.power > budget + 1e-6) break
-              sel.push(x.items[i]); raw += x.power; cells += x.cells
-            }
+      // Densest first, so filling cells is a single ordered pass
+      const groups = Object.values(byKey).sort((a, b) => (b.power / b.cells) - (a.power / a.cells) || a.bonus - b.bonus)
+      const G = groups.length
+      if (G === 0) return { selected: [], ep: 0 }
+      const P = groups.map(g => g.power), B = groups.map(g => g.bonus)
+      const C = groups.map(g => g.cells), N = groups.map(g => g.items.length)
+
+      // Raw reachable with the types flagged in D (skip = type to ignore, add = extra type)
+      const evaluate = (D, bonus, skip, add) => {
+        const budget = maxPowerGhs / (1 + bonus / 100)
+        let raw = 0, free = maxCells
+        for (let i = 0; i < G && free > 0; i++) {
+          if ((!D[i] && i !== add) || i === skip) continue
+          const n = Math.min(N[i], (free / C[i]) | 0)
+          raw += n * P[i]
+          free -= n * C[i]
+          if (raw >= budget) return budget
+        }
+        return raw
+      }
+
+      // Lagrangian starts
+      const starts = []
+      const pMax = Math.max(...P)
+      for (let l = 0; l <= 16; l++) {
+        const lam = l === 0 ? 0 : pMax * Math.pow(10, -5 + 5 * l / 16)
+        for (let u = 0; u <= 40; u++) {
+          const mu = pMax * Math.pow(10, -5 + 6 * u / 40)
+          const D = new Uint8Array(G)
+          let bonus = 0
+          for (let i = 0; i < G; i++) {
+            if (N[i] * (P[i] - lam * C[i]) > mu * B[i]) { D[i] = 1; bonus += B[i] }
           }
-          if (raw > bestRaw) { bestRaw = raw; bestSel = sel }
+          starts.push({ D, bonus, value: evaluate(D, bonus, -1, -1) })
         }
       }
+      starts.sort((a, b) => b.value - a.value)
+
+      // Exact choice of types by DP over the total bonus: most[k] = max raw paying k steps of bonus.
+      // Cells enter through their price lam (0 = cells to spare).
+      const bonusCap = starts[0].bonus * 1.3 + 20
+      const step = Math.max(0.1, bonusCap / 4000)
+      const K = Math.ceil(bonusCap / step)
+      const W = B.map(b => Math.round(b / step))
+      for (let l = 0; l <= 16; l++) {
+        const lam = l === 0 ? 0 : pMax * Math.pow(10, -5 + 5 * l / 16)
+        const most = new Float64Array(K + 1)
+        const took = new Uint8Array(G * (K + 1))
+        for (let i = 0; i < G; i++) {
+          const gain = Math.min(N[i], (maxCells / C[i]) | 0) * (P[i] - lam * C[i])
+          if (gain <= 0) continue
+          for (let k = K; k >= W[i]; k--) {
+            const v = most[k - W[i]] + gain
+            if (v > most[k]) { most[k] = v; took[i * (K + 1) + k] = 1 }
+          }
+        }
+        const ends = []
+        for (let k = 0; k <= K; k++) {
+          if (k > 0 && most[k] === most[k - 1]) continue
+          ends.push({ k, v: Math.min(most[k] + lam * maxCells, maxPowerGhs / (1 + k * step / 100)) })
+        }
+        ends.sort((a, b) => b.v - a.v)
+        for (const e of ends.slice(0, l === 0 ? 60 : 12)) {
+          const D = new Uint8Array(G)
+          let bonus = 0
+          for (let i = G - 1, k = e.k; i >= 0; i--) {
+            if (took[i * (K + 1) + k]) { D[i] = 1; bonus += B[i]; k -= W[i] }
+          }
+          starts.push({ D, bonus, value: evaluate(D, bonus, -1, -1) })
+        }
+      }
+      starts.sort((a, b) => b.value - a.value)
+      const seen = new Set()
+      const distinctStarts = starts.filter(s => {
+        const k = s.D.join('')
+        if (seen.has(k)) return false
+        seen.add(k)
+        return true
+      })
+      const pool = distinctStarts.slice(0, 6)
+      const finalists = distinctStarts.slice(0, 150)
+
+      // Types that some good start uses: used to escape local optima
+      const contested = []
+      for (let i = 0; i < G; i++) if (starts.slice(0, 120).some(s => s.D[i])) contested.push(i)
+
+      const improve = (s) => {
+        const D = s.D
+        let bonus = s.bonus, value = s.value
+        for (let iter = 0; iter < 200; iter++) {
+          let move = null, moveValue = value * (1 + 1e-9)
+          const consider = (out, inn) => {
+            const nb = bonus - (out >= 0 ? B[out] : 0) + (inn >= 0 ? B[inn] : 0)
+            if (maxPowerGhs / (1 + nb / 100) <= moveValue) return
+            const v = evaluate(D, nb, out, inn)
+            if (v > moveValue) { moveValue = v; move = { out, inn, nb } }
+          }
+          for (let i = 0; i < G; i++) D[i] ? consider(i, -1) : consider(-1, i)
+          if (!move) {
+            for (let i = 0; i < G; i++) {
+              if (!D[i]) continue
+              for (let j = 0; j < G; j++) if (!D[j]) consider(i, j)
+            }
+          }
+          if (!move) break
+          if (move.out >= 0) D[move.out] = 0
+          if (move.inn >= 0) D[move.inn] = 1
+          bonus = move.nb
+          value = moveValue
+        }
+        return { D, bonus, value }
+      }
+      let best = null
+      for (const s of pool) {
+        const r = improve({ ...s, D: s.D.slice() })
+        finalists.push(r)
+        if (!best || r.value > best.value) best = r
+      }
+      // Escape local optima: flip a few types that were close calls and improve again.
+      // Fixed seed, so the same inventory always gives the same result.
+      let seed = 12345
+      const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * n) }
+      for (let k = 0; k < 60 && contested.length > 0; k++) {
+        const D = best.D.slice()
+        for (let f = 2 + rnd(3); f > 0; f--) { const i = contested[rnd(contested.length)]; D[i] = D[i] ? 0 : 1 }
+        let bonus = 0
+        for (let i = 0; i < G; i++) if (D[i]) bonus += B[i]
+        const r = improve({ D, bonus, value: evaluate(D, bonus, -1, -1) })
+        finalists.push(r)
+        if (r.value > best.value * (1 + 1e-9)) best = r
+      }
+
+      // The value above assumes the budget can be hit exactly; big miners may not add up to it. Build
+      // the real selection of every finalist and keep the one with most raw.
+      const build = (D, bonus) => {
+        const budget = maxPowerGhs / (1 + bonus / 100)
+        const selected = [], spare = []
+        let raw = 0, free = maxCells
+        for (let i = 0; i < G; i++) {
+          if (!D[i]) continue
+          for (const m of groups[i].items) {
+            if (m.cells <= free && raw + m.power <= budget) { selected.push(m); raw += m.power; free -= m.cells } else spare.push(m)
+          }
+        }
+        // Close the gap: swap a miner for a slightly stronger one of the same types
+        for (let iter = 0; iter < 40 && spare.length > 0; iter++) {
+          let gain = 1e-6, si = -1, ui = -1
+          const seenIn = new Set()
+          for (let a = 0; a < selected.length; a++) {
+            if (seenIn.has(selected[a]._key)) continue
+            seenIn.add(selected[a]._key)
+            let last = null
+            for (let b = 0; b < spare.length; b++) {
+              if (spare[b]._key === last) continue
+              last = spare[b]._key
+              const d = spare[b].power - selected[a].power
+              if (d > gain && raw + d <= budget && spare[b].cells - selected[a].cells <= free) { gain = d; si = a; ui = b }
+            }
+          }
+          if (si < 0) break
+          const out = selected[si]
+          selected[si] = spare[ui]
+          free -= spare[ui].cells - out.cells
+          spare[ui] = out
+          raw += gain
+        }
+        return { selected, raw }
+      }
+      let bestSel = [], bestRaw = -1
+      for (const f of finalists) {
+        if (f.value <= bestRaw) continue
+        let r = build(f.D, f.bonus)
+        // Types left without miners no longer cost bonus: rebuild with the larger budget
+        for (let pass = 0; pass < 3; pass++) {
+          const used = new Set(r.selected.map(m => m._key))
+          const D = f.D.map((on, i) => (on && used.has(groups[i].items[0]._key) ? 1 : 0))
+          let bonus = 0
+          for (let i = 0; i < G; i++) if (D[i]) bonus += B[i]
+          if (bonus >= f.bonus - 1e-9) break
+          const again = build(D, bonus)
+          if (again.raw <= r.raw) break
+          r = again
+        }
+        if (r.raw > bestRaw) { bestRaw = r.raw; bestSel = r.selected }
+      }
       return { selected: bestSel, ep: this._buildRackAssignment(rackConfigs, bestSel).ep }
+    },
+
+    // Max EP without a binding cap (default priority). Linearizing raw x (1 + B/100), a new type is
+    // worth power + t x bonus and a copy only its power: sweep t and fill cells by value per cell.
+    _sweepMaxEP(minerData, rackConfigs, maxPowerGhs) {
+      const maxCells = rackConfigs.reduce((s, r) => s + r.size, 0)
+      const seen = new Set()
+      const items = minerData.map(m => {
+        const first = !seen.has(m._key)
+        seen.add(m._key)
+        return { m, bonus: first ? m.bonus : 0 }
+      })
+      const pMax = Math.max(1, ...minerData.map(m => m.power))
+      let best = { selected: [], ep: 0 }
+      for (let k = 0; k <= 36; k++) {
+        const w = k === 0 ? 0 : pMax * Math.pow(10, -5 + 6 * k / 36)
+        const sorted = items.map(x => ({ m: x.m, v: (x.m.power + w * x.bonus) / x.m.cells })).sort((a, b) => b.v - a.v)
+        const selected = []
+        let free = maxCells
+        for (const { m } of sorted) {
+          if (m.cells > free) continue
+          selected.push(m)
+          free -= m.cells
+          if (free === 0) break
+        }
+        const ep = this._buildRackAssignment(rackConfigs, selected).ep
+        if ((maxPowerGhs === null || ep <= maxPowerGhs) && ep > best.ep) best = { selected, ep }
+      }
+      return best
     },
 
     // Max total BONUS under the EP cap. The binding constraint here is EP (raw x (1 + B/100)),
@@ -3503,7 +3796,7 @@ export default {
     // miners (a "power/bonus" ratio instead fills every cell with tiny low-bonus miners and wastes
     // the EP budget). Sets are committed first (their level bonus is free), then distinct miners
     // are added highest-bonus-first until the EP cap; a few orderings are tried and the best kept.
-    _maxBonusUnderEP(minerData, rackConfigs, maxPowerGhs) {
+    _maxBonusUnderEP(minerData, rackConfigs, maxPowerGhs, joint = false) {
       const maxCells = rackConfigs.reduce((s, r) => s + r.size, 0)
       if (maxCells <= 0) return { selected: [], ep: 0 }
       const setMap = this._getSetMap()
@@ -3531,7 +3824,7 @@ export default {
           if (fit.length >= lvl.required && lvl.bonus_type === 'bonus') lvlBonus += lvl.bonus_value
         }
         if (lvlBonus <= 0) continue // only sets that actually give bonus
-        for (const m of fit) { committed.push(m); committedUids.add(m.miner.uid); committedNames.add(m.miner.name) }
+        for (const m of fit) { committed.push(m); committedUids.add(m.miner.uid); committedNames.add(m._key) }
       }
 
       const base = this._buildRackAssignment(rackConfigs, committed)
@@ -3541,8 +3834,8 @@ export default {
       // --- Distinct remaining miners (one representative per name, lowest power = cheapest EP) ---
       const byName = {}
       for (const m of minerData) {
-        if (committedNames.has(m.miner.name) || !(m.bonus > 0)) continue
-        const k = m.miner.name
+        if (committedNames.has(m._key) || !(m.bonus > 0)) continue
+        const k = m._key
         if (!byName[k] || m.power < byName[k].power) byName[k] = m
       }
       const distinct = Object.values(byName)
@@ -3567,6 +3860,7 @@ export default {
           sel.push(m); raw += m.power; B += m.bonus; cells += m.cells
         }
         if (B > bestBonus) { bestBonus = B; bestSel = sel.slice() }
+        return B
       }
       // Optimal-ordering candidate: bonus/power ratio descending.
       fillBy((a, b) => (b.bonus / b.power) - (a.bonus / a.power))
@@ -3597,6 +3891,47 @@ export default {
         for (const m of byRatio) if (m.bonus >= T) tryAdd(m) // phase 1: filtered, efficient-first
         for (const m of byRatio) if (m.bonus < T) tryAdd(m)  // phase 2: relax to fill leftover cells
         if (B > bestBonus) { bestBonus = B; bestSel = sel.slice() }
+      }
+      // Both constraints priced at once: score = bonus - x * power - y * cells. Coarse grid over the
+      // two prices, then zoom around the best pair, then swap miners one by one.
+      if (joint) {
+        const pTop = Math.max(1, ...distinct.map(m => m.power))
+        const tryPrices = (i, j) => {
+          const x = 100 / pTop * Math.pow(10, i), y = j
+          return fillBy((a, b) => (b.bonus - x * b.power - y * b.cells) - (a.bonus - x * a.power - y * a.cells))
+        }
+        let bi = 0, bj = 0, bv = -1
+        const probe = (i, j) => { const v = tryPrices(i, j); if (v > bv) { bv = v; bi = i; bj = j } }
+        for (let i = 0; i <= 4; i += 0.4) for (let j = 0; j <= 24; j += 3) probe(i, j)
+        for (let step = 0.5; step > 0.01; step /= 2) {
+          const ci = bi, cj = bj
+          for (const di of [-1, 0, 1]) for (const dj of [-1, 0, 1]) {
+            if (di || dj) probe(ci + di * 0.4 * step, Math.max(0, cj + dj * 3 * step))
+          }
+        }
+        const inBest = new Set(bestSel)
+        const inn = bestSel.filter(m => !committedUids.has(m.miner.uid))
+        const out = distinct.filter(m => !inBest.has(m))
+        let raw = bestSel.reduce((s, m) => s + m.power, 0), cells = bestSel.reduce((s, m) => s + m.cells, 0)
+        for (let iter = 0; iter < 150; iter++) {
+          let gain = 1e-9, a = -1, b = -1
+          for (let i = -1; i < inn.length; i++) {
+            const o = i < 0 ? { power: 0, bonus: 0, cells: 0 } : inn[i]
+            for (let j = 0; j < out.length; j++) {
+              const d = out[j].bonus - o.bonus
+              if (d <= gain || cells - o.cells + out[j].cells > maxCells) continue
+              if (maxPowerGhs !== null && (raw - o.power + out[j].power) * (1 + (bestBonus + d) / 100) + baseExtra > maxPowerGhs) continue
+              gain = d; a = i; b = j
+            }
+          }
+          if (b < 0) break
+          const add = out[b], old = a < 0 ? null : inn[a]
+          raw += add.power - (old ? old.power : 0)
+          cells += add.cells - (old ? old.cells : 0)
+          bestBonus += gain
+          if (old) { inn[a] = add; out[b] = old } else { inn.push(add); out.splice(b, 1) }
+        }
+        bestSel = committed.concat(inn)
       }
       // Local improvement: greedily add any still-unselected distinct miner that fits under both
       // constraints (a fixed sort can skip a small high-bonus miner after a big one filled the EP).
@@ -3983,7 +4318,10 @@ export default {
     runAutoFill() {
       this.loading = true
       this.recordCurrentState()
-      if (!this.autoEmptyRooms) {
+      // With nothing placed there is nothing to keep: use the full optimizer
+      const hasPlaced = [1, 2, 3, 4].some(r => this.activeRooms[r - 1] &&
+        Object.values(this.rooms[r]).some(slot => slot.miners && slot.miners.some(Boolean)))
+      if (!this.autoEmptyRooms && hasPlaced) {
         setTimeout(() => { this._doIncrementalFill() }, 50)
       } else {
         setTimeout(() => { this._doAutoFill() }, 50)
@@ -4202,25 +4540,37 @@ export default {
           cells: m.cells || 1,
           iep: power * (1 + bonus / 100),
           setName: m.setName || null,
-          _effectiveSet: this.getMinerSetName(m) || null
+          _effectiveSet: this.getMinerSetName(m) || null,
+          // Same identity totalBonus uses to count a repeated miner's bonus once
+          _key: `${m.name}|${m.power}|${m.bonus}`
         }
       })
 
       // 4. Generate rack configurations to try
-      const rackConfigs = this._generateRackConfigs(totalSlots)
+      let rackConfigs = this._generateRackConfigs(totalSlots)
+      if (maxPowerGhs !== null && this.autoPriority === 'power') {
+        // Rack and set bonuses only spend cap here: use plain racks when they cover every slot
+        const cellsOf = cfg => cfg.reduce((s, r) => s + r.size, 0)
+        const most = Math.max(...rackConfigs.map(cellsOf))
+        const plain = rackConfigs.filter(cfg => cfg.every(r => !(r.bonus > 0) && !r.is_set) && cellsOf(cfg) === most)
+        if (plain.length > 0) rackConfigs = plain.slice(0, 1)
+      }
 
       // 5. For each rack config, try multiple strategies and keep the best
       let bestResult = null
       let bestConfig = null
+      // Best start of each family (0 = greedy heuristics, 1 = global solvers): the final
+      // swap search is local, so both are refined and the better one is kept
+      const starts = [null, null]
 
       const priority = (maxPowerGhs !== null) ? this.autoPriority : 'default'
 
-      const _isBetter = (candidate, current, config) => {
+      const _isBetter = (candidate, current, config, currentConfig) => {
         if (!current) return true
         if (priority === 'default') return candidate.ep > current.ep
         // For power/bonus priority: directly compare the priority metric
         const cStats = this._buildRackAssignment(config, candidate.selected)
-        const bStats = current._stats || this._buildRackAssignment(bestConfig, current.selected)
+        const bStats = current._stats || this._buildRackAssignment(currentConfig, current.selected)
         current._stats = bStats
         // Tie-break on lower EP: rack bonus adds EP without adding to raw/bonus, so on an equal
         // metric the config with less rack bonus (lower EP) is preferred -> avoids bonus racks.
@@ -4244,6 +4594,7 @@ export default {
           this._greedySelectWithRacks(minerData, config, maxPowerGhs, (a, b) => b.bonus - a.bonus),
           ...(hasSetRacks ? [this._greedyWithSetCommit(minerData, config, maxPowerGhs)] : [])
         ]
+        if (priority === 'default') strategies.push({ ...this._sweepMaxEP(minerData, config, maxPowerGhs), global: true })
         // Power priority: cheap heuristics only. Both use an incremental EP model (a single
         // _buildRackAssignment at the end), unlike _greedyMaxRawPower which rebuilt the rack
         // assignment ~maxCells times per group and dominated the runtime.
@@ -4251,253 +4602,268 @@ export default {
           // Dynamic marginal-ratio fill (cheap: incremental EP, no per-candidate rack build)
           strategies.push(this._greedyMarginalRatio(minerData, config, maxPowerGhs, 'power'))
           // Structural max-raw-under-EP-cap solver (activate distinct set + fill with copies)
-          strategies.push(this._maxRawUnderEP(minerData, config, maxPowerGhs))
+          strategies.push({ ...this._maxRawUnderEP(minerData, config, maxPowerGhs), global: true })
         }
         // Bonus priority: cheap marginal-ratio fill + structural max-bonus-under-EP solver
         // (distinct miners only; duplicates add no bonus).
         if (priority === 'bonus') {
           strategies.push(this._greedyMarginalRatio(minerData, config, maxPowerGhs, 'bonus'))
           strategies.push(this._maxBonusUnderEP(minerData, config, maxPowerGhs))
+          strategies.push({ ...this._maxBonusUnderEP(minerData, config, maxPowerGhs, true), global: true })
         }
 
         for (const s of strategies) {
-          if (_isBetter(s, bestResult, config)) {
-            bestResult = s
-            bestResult._stats = null
-            bestConfig = config
+          const f = s.global ? 1 : 0
+          if (_isBetter(s, starts[f] && starts[f].result, config, starts[f] && starts[f].config)) {
+            starts[f] = { result: { selected: [...s.selected], ep: s.ep, _stats: null }, config }
           }
         }
       }
 
-      // 5b. Final validation: if result exceeds limit, strip miners
-      if (maxPowerGhs !== null && bestResult && bestConfig) {
-        while (bestResult.selected.length > 0) {
-          const ep = this._buildRackAssignment(bestConfig, bestResult.selected).ep
-          if (ep <= maxPowerGhs) { bestResult.ep = ep; break }
-          let worstIdx = 0, worstVal = Infinity
-          for (let i = 0; i < bestResult.selected.length; i++) {
-            const val = priority === 'bonus' ? bestResult.selected[i].bonus : bestResult.selected[i].power
-            if (val < worstVal) { worstVal = val; worstIdx = i }
-          }
-          bestResult.selected.splice(worstIdx, 1)
-        }
-      }
-
-      // 5c. Gap-fill: fill remaining rack cells with unselected miners sorted by power
-      if (bestResult && bestConfig) {
-        const maxCells = bestConfig.reduce((s, r) => s + r.size, 0)
-        let usedCells = bestResult.selected.reduce((s, x) => s + x.cells, 0)
-        const selUids = new Set(bestResult.selected.map(m => m.miner.uid))
-        const gapSort = priority === 'bonus' ? ((a, b) => b.bonus - a.bonus) : ((a, b) => b.power - a.power)
-        let unselected = minerData.filter(m => !selUids.has(m.miner.uid))
-        if (priority === 'bonus') {
-          // Duplicates add no bonus and only consume cells + EP budget — fill with NEW names only.
-          const selNames = new Set(bestResult.selected.map(m => m.miner.name))
-          unselected = unselected.filter(m => !selNames.has(m.miner.name))
-        }
-        unselected = unselected.sort(gapSort)
-        for (const m of unselected) {
-          if (usedCells + m.cells > maxCells) continue
-          bestResult.selected.push(m)
-          usedCells += m.cells
-          if (maxPowerGhs !== null) {
+      const refine = (bestResult, bestConfig) => {
+        // 5b. Final validation: if result exceeds limit, strip miners
+        if (maxPowerGhs !== null && bestResult && bestConfig) {
+          while (bestResult.selected.length > 0) {
             const ep = this._buildRackAssignment(bestConfig, bestResult.selected).ep
-            if (ep > maxPowerGhs) { bestResult.selected.pop(); usedCells -= m.cells; continue }
+            if (ep <= maxPowerGhs) { bestResult.ep = ep; break }
+            let worstIdx = 0, worstVal = Infinity
+            for (let i = 0; i < bestResult.selected.length; i++) {
+              const val = priority === 'bonus' ? bestResult.selected[i].bonus : bestResult.selected[i].power
+              if (val < worstVal) { worstVal = val; worstIdx = i }
+            }
+            bestResult.selected.splice(worstIdx, 1)
           }
         }
-        bestResult.ep = this._buildRackAssignment(bestConfig, bestResult.selected).ep
-      }
 
-      // 5d. Swap optimization: O(1) estimate with rack bonus + confirm top N
-      if (bestResult && bestConfig) {
-        let improved = true
-        while (improved) {
-          improved = false
+        // 5c. Gap-fill: fill remaining rack cells with unselected miners sorted by power
+        if (bestResult && bestConfig) {
+          const maxCells = bestConfig.reduce((s, r) => s + r.size, 0)
+          let usedCells = bestResult.selected.reduce((s, x) => s + x.cells, 0)
           const selUids = new Set(bestResult.selected.map(m => m.miner.uid))
-          const allUnsel = minerData.filter(m => !selUids.has(m.miner.uid))
-          if (allUnsel.length === 0) break
-          const unselDedup = this._dedupByName(allUnsel)
-
-          // Get current assignment to know rack bonus per miner
-          const curAssign = this._buildRackAssignment(bestConfig, bestResult.selected)
-          const minerRackBonus = {}
-          for (const ra of curAssign.assignments) {
-            for (const m of ra.miners) { minerRackBonus[m.miner.uid] = ra.rackBonus }
+          const gapSort = priority === 'bonus' ? ((a, b) => b.bonus - a.bonus) : ((a, b) => b.power - a.power)
+          let unselected = minerData.filter(m => !selUids.has(m.miner.uid))
+          if (priority === 'bonus') {
+            // Duplicates add no bonus and only consume cells + EP budget — fill with NEW names only.
+            const selNames = new Set(bestResult.selected.map(m => m.miner.name))
+            unselected = unselected.filter(m => !selNames.has(m.miner.name))
           }
-
-          // Pre-compute current state
-          const nameCount = {}
-          let curRawPower = 0, curBonus = 0, curRackExtra = 0
-          const bonusSeen = new Set()
-          for (const s of bestResult.selected) {
-            curRawPower += s.power
-            curRackExtra += s.power * (minerRackBonus[s.miner.uid] || 0) / 100
-            nameCount[s.miner.name] = (nameCount[s.miner.name] || 0) + 1
-            if (!bonusSeen.has(s.miner.name)) { bonusSeen.add(s.miner.name); curBonus += s.bonus }
-          }
-          const curEst = curRawPower * (1 + curBonus / 100) + curRackExtra
-
-          // Estimate with rack bonus awareness
-          const est1for1 = (sel, uns) => {
-            const rackB = minerRackBonus[sel.miner.uid] || 0
-            let newRaw = curRawPower - sel.power + uns.power
-            let newBonus = curBonus
-            if (nameCount[sel.miner.name] === 1) newBonus -= sel.bonus
-            if (!nameCount[uns.miner.name]) newBonus += uns.bonus
-            const newRackExtra = curRackExtra - sel.power * rackB / 100 + uns.power * rackB / 100
-            return newRaw * (1 + newBonus / 100) + newRackExtra
-          }
-
-          let bestAction = null, bestEp = bestResult.ep, bestSwapMetric = null
-          const _swapMetric = (stats) => {
-            if (priority === 'power') return stats.rawPower
-            if (priority === 'bonus') return stats.bonusTotal
-            return stats.ep
-          }
-          if (priority !== 'default') {
-            const curStats = this._buildRackAssignment(bestConfig, bestResult.selected)
-            bestSwapMetric = _swapMetric(curStats)
-          }
-
-          // === 1-for-1: estimate all, confirm top 100 ===
-          const est1for1Prio = (sel, uns) => {
-            if (priority === 'power') return curRawPower - sel.power + uns.power
-            if (priority === 'bonus') {
-              let nb = curBonus
-              if (nameCount[sel.miner.name] === 1) nb -= sel.bonus
-              if (!nameCount[uns.miner.name]) nb += uns.bonus
-              return nb
-            }
-            return est1for1(sel, uns)
-          }
-          const top1for1 = []
-          for (let si = 0; si < bestResult.selected.length; si++) {
-            const sel = bestResult.selected[si]
-            for (const uns of unselDedup) {
-              if (uns.cells !== sel.cells) continue
-              top1for1.push({ si, sel, uns, est: est1for1Prio(sel, uns) })
+          unselected = unselected.sort(gapSort)
+          for (const m of unselected) {
+            if (usedCells + m.cells > maxCells) continue
+            bestResult.selected.push(m)
+            usedCells += m.cells
+            if (maxPowerGhs !== null) {
+              const ep = this._buildRackAssignment(bestConfig, bestResult.selected).ep
+              if (ep > maxPowerGhs) { bestResult.selected.pop(); usedCells -= m.cells; continue }
             }
           }
-          top1for1.sort((a, b) => b.est - a.est)
-          const epFloor = priority !== 'default' && maxPowerGhs ? bestEp - maxPowerGhs * 0.001 : -Infinity
-          for (const c of top1for1.slice(0, 300)) {
-            bestResult.selected[c.si] = c.uns
-            const swapResult = this._buildRackAssignment(bestConfig, bestResult.selected)
-            bestResult.selected[c.si] = c.sel
-            const ep = swapResult.ep
-            if (maxPowerGhs !== null && ep > maxPowerGhs) continue
+          bestResult.ep = this._buildRackAssignment(bestConfig, bestResult.selected).ep
+        }
+
+        // 5d. Swap optimization: O(1) estimate with rack bonus + confirm top N
+        if (bestResult && bestConfig) {
+          let improved = true
+          while (improved) {
+            improved = false
+            const selUids = new Set(bestResult.selected.map(m => m.miner.uid))
+            const allUnsel = minerData.filter(m => !selUids.has(m.miner.uid))
+            if (allUnsel.length === 0) break
+            const unselDedup = this._dedupByName(allUnsel)
+
+            // Get current assignment to know rack bonus per miner
+            const curAssign = this._buildRackAssignment(bestConfig, bestResult.selected)
+            const minerRackBonus = {}
+            for (const ra of curAssign.assignments) {
+              for (const m of ra.miners) { minerRackBonus[m.miner.uid] = ra.rackBonus }
+            }
+
+            // Pre-compute current state
+            const nameCount = {}
+            let curRawPower = 0, curBonus = 0, curRackExtra = 0
+            const bonusSeen = new Set()
+            for (const s of bestResult.selected) {
+              curRawPower += s.power
+              curRackExtra += s.power * (minerRackBonus[s.miner.uid] || 0) / 100
+              nameCount[s._key] = (nameCount[s._key] || 0) + 1
+              if (!bonusSeen.has(s._key)) { bonusSeen.add(s._key); curBonus += s.bonus }
+            }
+            const curEst = curRawPower * (1 + curBonus / 100) + curRackExtra
+            // Set bonus is missing from the estimates: treat it as constant. With a cap, only swaps
+            // estimated to fit are worth confirming (the strongest ones are nearly always over it).
+            const estCap = maxPowerGhs === null ? Infinity : maxPowerGhs - Math.max(0, bestResult.ep - curEst) + 1e-6
+
+            // Estimate with rack bonus awareness
+            const est1for1 = (sel, uns) => {
+              const rackB = minerRackBonus[sel.miner.uid] || 0
+              let newRaw = curRawPower - sel.power + uns.power
+              let newBonus = curBonus
+              if (nameCount[sel._key] === 1) newBonus -= sel.bonus
+              if (!nameCount[uns._key]) newBonus += uns.bonus
+              const newRackExtra = curRackExtra - sel.power * rackB / 100 + uns.power * rackB / 100
+              return newRaw * (1 + newBonus / 100) + newRackExtra
+            }
+
+            let bestAction = null, bestEp = bestResult.ep, bestSwapMetric = null
+            const _swapMetric = (stats) => {
+              if (priority === 'power') return stats.rawPower
+              if (priority === 'bonus') return stats.bonusTotal
+              return stats.ep
+            }
             if (priority !== 'default') {
-              const metric = _swapMetric(swapResult)
-              if (ep >= epFloor && metric > bestSwapMetric) {
-                bestEp = ep; bestSwapMetric = metric; bestAction = { type: '1for1', si: c.si, uns: c.uns }
-              }
-            } else if (ep > bestEp) {
-              bestEp = ep; bestAction = { type: '1for1', si: c.si, uns: c.uns }
+              const curStats = this._buildRackAssignment(bestConfig, bestResult.selected)
+              bestSwapMetric = _swapMetric(curStats)
             }
-          }
 
-          // === 2-for-1: estimate + confirm top 50 (only if 1-for-1 didn't improve) ===
-          const unsel1 = allUnsel.filter(c => c.cells === 1).sort((a, b) => b.power - a.power).slice(0, 10)
-          if (!bestAction && unsel1.length >= 2) {
-            const top2for1 = []
-            const sel2 = bestResult.selected.map((m, i) => ({ m, i })).filter(x => x.m.cells === 2)
-            for (const { m: sel, i: si } of sel2) {
-              const rB = minerRackBonus[sel.miner.uid] || 0
-              for (let a = 0; a < unsel1.length; a++) {
-                for (let b = a + 1; b < unsel1.length; b++) {
-                  let newRaw = curRawPower - sel.power + unsel1[a].power + unsel1[b].power
-                  let newBon = curBonus
-                  if (nameCount[sel.miner.name] === 1) newBon -= sel.bonus
-                  if (!nameCount[unsel1[a].miner.name]) newBon += unsel1[a].bonus
-                  if (!nameCount[unsel1[b].miner.name] && unsel1[b].miner.name !== unsel1[a].miner.name) newBon += unsel1[b].bonus
-                  const nre = curRackExtra - sel.power * rB / 100 + (unsel1[a].power + unsel1[b].power) * rB / 100
-                  top2for1.push({ si, sel, a, b, est: newRaw * (1 + newBon / 100) + nre })
-                }
+            // === 1-for-1: estimate all, confirm top 100 ===
+            const est1for1Prio = (sel, uns) => {
+              if (priority === 'power') return curRawPower - sel.power + uns.power
+              if (priority === 'bonus') {
+                let nb = curBonus
+                if (nameCount[sel._key] === 1) nb -= sel.bonus
+                if (!nameCount[uns._key]) nb += uns.bonus
+                return nb
+              }
+              return est1for1(sel, uns)
+            }
+            const top1for1 = []
+            for (let si = 0; si < bestResult.selected.length; si++) {
+              const sel = bestResult.selected[si]
+              for (const uns of unselDedup) {
+                if (uns.cells !== sel.cells) continue
+                if (est1for1(sel, uns) > estCap) continue
+                top1for1.push({ si, sel, uns, est: est1for1Prio(sel, uns) })
               }
             }
-            top2for1.sort((a, b) => b.est - a.est)
-            for (const c of top2for1.slice(0, 300)) {
-              bestResult.selected[c.si] = unsel1[c.a]
-              bestResult.selected.push(unsel1[c.b])
+            top1for1.sort((a, b) => b.est - a.est)
+            
+            for (const c of top1for1.slice(0, 300)) {
+              bestResult.selected[c.si] = c.uns
               const swapResult = this._buildRackAssignment(bestConfig, bestResult.selected)
-              bestResult.selected.pop()
               bestResult.selected[c.si] = c.sel
               const ep = swapResult.ep
               if (maxPowerGhs !== null && ep > maxPowerGhs) continue
               if (priority !== 'default') {
                 const metric = _swapMetric(swapResult)
-                if (ep >= epFloor && metric > bestSwapMetric) {
-                  bestEp = ep; bestSwapMetric = metric; bestAction = { type: '2for1', si: c.si, pair: [unsel1[c.a], unsel1[c.b]] }
+                if (metric > bestSwapMetric) {
+                  bestEp = ep; bestSwapMetric = metric; bestAction = { type: '1for1', si: c.si, uns: c.uns }
                 }
               } else if (ep > bestEp) {
-                bestEp = ep; bestAction = { type: '2for1', si: c.si, pair: [unsel1[c.a], unsel1[c.b]] }
+                bestEp = ep; bestAction = { type: '1for1', si: c.si, uns: c.uns }
               }
             }
-          }
 
-          // === 1-for-2: estimate + confirm top 20 (only if nothing found) ===
-          const unsel2 = unselDedup.filter(c => c.cells === 2).sort((a, b) => b.power - a.power).slice(0, 5)
-          if (!bestAction && unsel2.length > 0) {
-            const weakSel1 = bestResult.selected.map((m, i) => ({ m, i })).filter(x => x.m.cells === 1)
-              .sort((a, b) => a.m.power - b.m.power).slice(0, 6)
-            const top1for2 = []
-            for (let a = 0; a < weakSel1.length; a++) {
-              for (let b = a + 1; b < weakSel1.length; b++) {
-                const selA = weakSel1[a].m, selB = weakSel1[b].m
-                const rA = minerRackBonus[selA.miner.uid] || 0
-                const rB = minerRackBonus[selB.miner.uid] || 0
-                for (const two of unsel2) {
-                  let newRaw = curRawPower - selA.power - selB.power + two.power
-                  let newBon = curBonus
-                  if (nameCount[selA.miner.name] === 1) newBon -= selA.bonus
-                  if (nameCount[selB.miner.name] === 1 && selB.miner.name !== selA.miner.name) newBon -= selB.bonus
-                  if (!nameCount[two.miner.name]) newBon += two.bonus
-                  const avgR = (rA + rB) / 2
-                  const nre = curRackExtra - selA.power * rA / 100 - selB.power * rB / 100 + two.power * avgR / 100
-                  top1for2.push({ idxA: weakSel1[a].i, idxB: weakSel1[b].i, two, est: newRaw * (1 + newBon / 100) + nre })
+            // === 2-for-1: estimate + confirm top 50 (only if 1-for-1 didn't improve) ===
+            const unsel1 = allUnsel.filter(c => c.cells === 1).sort((a, b) => b.power - a.power).slice(0, 10)
+            if (!bestAction && unsel1.length >= 2) {
+              const top2for1 = []
+              const sel2 = bestResult.selected.map((m, i) => ({ m, i })).filter(x => x.m.cells === 2)
+              for (const { m: sel, i: si } of sel2) {
+                const rB = minerRackBonus[sel.miner.uid] || 0
+                for (let a = 0; a < unsel1.length; a++) {
+                  for (let b = a + 1; b < unsel1.length; b++) {
+                    let newRaw = curRawPower - sel.power + unsel1[a].power + unsel1[b].power
+                    let newBon = curBonus
+                    if (nameCount[sel._key] === 1) newBon -= sel.bonus
+                    if (!nameCount[unsel1[a]._key]) newBon += unsel1[a].bonus
+                    if (!nameCount[unsel1[b]._key] && unsel1[b]._key !== unsel1[a]._key) newBon += unsel1[b].bonus
+                    const nre = curRackExtra - sel.power * rB / 100 + (unsel1[a].power + unsel1[b].power) * rB / 100
+                    top2for1.push({ si, sel, a, b, est: newRaw * (1 + newBon / 100) + nre })
+                  }
+                }
+              }
+              top2for1.sort((a, b) => b.est - a.est)
+              for (const c of top2for1.slice(0, 300)) {
+                bestResult.selected[c.si] = unsel1[c.a]
+                bestResult.selected.push(unsel1[c.b])
+                const swapResult = this._buildRackAssignment(bestConfig, bestResult.selected)
+                bestResult.selected.pop()
+                bestResult.selected[c.si] = c.sel
+                const ep = swapResult.ep
+                if (maxPowerGhs !== null && ep > maxPowerGhs) continue
+                if (priority !== 'default') {
+                  const metric = _swapMetric(swapResult)
+                  if (metric > bestSwapMetric) {
+                    bestEp = ep; bestSwapMetric = metric; bestAction = { type: '2for1', si: c.si, pair: [unsel1[c.a], unsel1[c.b]] }
+                  }
+                } else if (ep > bestEp) {
+                  bestEp = ep; bestAction = { type: '2for1', si: c.si, pair: [unsel1[c.a], unsel1[c.b]] }
                 }
               }
             }
-            top1for2.sort((a, b) => b.est - a.est)
-            for (const c of top1for2.slice(0, 50)) {
-              const idxHi = Math.max(c.idxA, c.idxB), idxLo = Math.min(c.idxA, c.idxB)
-              const saved0 = bestResult.selected[idxHi], saved1 = bestResult.selected[idxLo]
-              bestResult.selected.splice(idxHi, 1)
-              bestResult.selected.splice(idxLo, 1)
-              bestResult.selected.push(c.two)
-              const swapResult = this._buildRackAssignment(bestConfig, bestResult.selected)
-              bestResult.selected.pop()
-              bestResult.selected.splice(idxLo, 0, saved1)
-              bestResult.selected.splice(idxHi, 0, saved0)
-              const ep = swapResult.ep
-              if (maxPowerGhs !== null && ep > maxPowerGhs) continue
-              if (priority !== 'default') {
-                const metric = _swapMetric(swapResult)
-                if (ep >= epFloor && metric > bestSwapMetric) {
-                  bestEp = ep; bestSwapMetric = metric; bestAction = { type: '1for2', idxA: c.idxA, idxB: c.idxB, two: c.two }
+
+            // === 1-for-2: estimate + confirm top 20 (only if nothing found) ===
+            const unsel2 = unselDedup.filter(c => c.cells === 2).sort((a, b) => b.power - a.power).slice(0, 5)
+            if (!bestAction && unsel2.length > 0) {
+              const weakSel1 = bestResult.selected.map((m, i) => ({ m, i })).filter(x => x.m.cells === 1)
+                .sort((a, b) => a.m.power - b.m.power).slice(0, 6)
+              const top1for2 = []
+              for (let a = 0; a < weakSel1.length; a++) {
+                for (let b = a + 1; b < weakSel1.length; b++) {
+                  const selA = weakSel1[a].m, selB = weakSel1[b].m
+                  const rA = minerRackBonus[selA.miner.uid] || 0
+                  const rB = minerRackBonus[selB.miner.uid] || 0
+                  for (const two of unsel2) {
+                    let newRaw = curRawPower - selA.power - selB.power + two.power
+                    let newBon = curBonus
+                    if (nameCount[selA._key] === 1) newBon -= selA.bonus
+                    if (nameCount[selB._key] === 1 && selB._key !== selA._key) newBon -= selB.bonus
+                    if (!nameCount[two._key]) newBon += two.bonus
+                    const avgR = (rA + rB) / 2
+                    const nre = curRackExtra - selA.power * rA / 100 - selB.power * rB / 100 + two.power * avgR / 100
+                    top1for2.push({ idxA: weakSel1[a].i, idxB: weakSel1[b].i, two, est: newRaw * (1 + newBon / 100) + nre })
+                  }
                 }
-              } else if (ep > bestEp) {
-                bestEp = ep; bestAction = { type: '1for2', idxA: c.idxA, idxB: c.idxB, two: c.two }
+              }
+              top1for2.sort((a, b) => b.est - a.est)
+              for (const c of top1for2.slice(0, 50)) {
+                const idxHi = Math.max(c.idxA, c.idxB), idxLo = Math.min(c.idxA, c.idxB)
+                const saved0 = bestResult.selected[idxHi], saved1 = bestResult.selected[idxLo]
+                bestResult.selected.splice(idxHi, 1)
+                bestResult.selected.splice(idxLo, 1)
+                bestResult.selected.push(c.two)
+                const swapResult = this._buildRackAssignment(bestConfig, bestResult.selected)
+                bestResult.selected.pop()
+                bestResult.selected.splice(idxLo, 0, saved1)
+                bestResult.selected.splice(idxHi, 0, saved0)
+                const ep = swapResult.ep
+                if (maxPowerGhs !== null && ep > maxPowerGhs) continue
+                if (priority !== 'default') {
+                  const metric = _swapMetric(swapResult)
+                  if (metric > bestSwapMetric) {
+                    bestEp = ep; bestSwapMetric = metric; bestAction = { type: '1for2', idxA: c.idxA, idxB: c.idxB, two: c.two }
+                  }
+                } else if (ep > bestEp) {
+                  bestEp = ep; bestAction = { type: '1for2', idxA: c.idxA, idxB: c.idxB, two: c.two }
+                }
               }
             }
-          }
 
-          // Apply best action
-          if (bestAction) {
-            if (bestAction.type === '1for1') {
-              bestResult.selected[bestAction.si] = bestAction.uns
-            } else if (bestAction.type === '2for1') {
-              bestResult.selected.splice(bestAction.si, 1)
-              bestResult.selected.push(bestAction.pair[0], bestAction.pair[1])
-            } else if (bestAction.type === '1for2') {
-              const [ia, ib] = [bestAction.idxA, bestAction.idxB].sort((a, b) => b - a)
-              bestResult.selected.splice(ia, 1)
-              bestResult.selected.splice(ib, 1)
-              bestResult.selected.push(bestAction.two)
+            // Apply best action
+            if (bestAction) {
+              if (bestAction.type === '1for1') {
+                bestResult.selected[bestAction.si] = bestAction.uns
+              } else if (bestAction.type === '2for1') {
+                bestResult.selected.splice(bestAction.si, 1)
+                bestResult.selected.push(bestAction.pair[0], bestAction.pair[1])
+              } else if (bestAction.type === '1for2') {
+                const [ia, ib] = [bestAction.idxA, bestAction.idxB].sort((a, b) => b - a)
+                bestResult.selected.splice(ia, 1)
+                bestResult.selected.splice(ib, 1)
+                bestResult.selected.push(bestAction.two)
+              }
+              bestResult.ep = bestEp
+              improved = true
             }
-            bestResult.ep = bestEp
-            improved = true
           }
+        }
+      }
+      for (const start of starts) {
+        if (!start) continue
+        refine(start.result, start.config)
+        start.result._stats = null
+        if (_isBetter(start.result, bestResult, start.config, bestConfig)) {
+          bestResult = start.result
+          bestConfig = start.config
         }
       }
 
@@ -4536,6 +4902,8 @@ export default {
 
       // 6. Assign racks to room slots
       const sortedRacks = [...bestConfig].sort((a, b) => (b.bonus || 0) - (a.bonus || 0))
+      // Place miners exactly as in the assignment that was validated against the cap
+      const placement = this._buildRackAssignment(sortedRacks, bestResult.selected).assignments
       const rackSlots = []
       let rackIdx = 0
       for (let r = 1; r <= 4; r++) {
@@ -4559,55 +4927,16 @@ export default {
         }
       }
 
-      // 7. Place miners: set miners into their set racks first, then fill rest
-      const usedUids = new Set()
+      // 7. Place miners
       const selectedData = bestResult.selected
-
-      // Pass 1: place set miners into matching set racks — ONLY if enough to activate a set level
-      const setMap = this._getSetMap()
-      const setMinerCounts = {}
-      for (const md of selectedData) {
-        if (md._effectiveSet) setMinerCounts[md._effectiveSet] = (setMinerCounts[md._effectiveSet] || 0) + 1
-      }
-
-      for (const rs of rackSlots) {
-        if (!rs.setName) continue
-        const setDef = setMap[rs.setName]
-        const minRequired = setDef && setDef.levels.length > 0
-          ? Math.min(...setDef.levels.map(l => l.required))
-          : Infinity
-        // Skip set placement if not enough miners to activate any level
-        if ((setMinerCounts[rs.setName] || 0) < minRequired) continue
-
-        const candidates = selectedData
-          .filter(md => md._effectiveSet === rs.setName && !usedUids.has(md.miner.uid))
-          .sort((a, b) => (b.power + b.bonus) - (a.power + a.bonus))
-
-        for (const md of candidates) {
-          if (rs.used + md.cells > rs.size) continue
-          rs.slot.miners.push(md.miner)
-          usedUids.add(md.miner.uid)
-          rs.used += md.cells
-        }
-      }
-
-      // Pass 2: fill remaining space - highest power-per-cell miners into highest bonus racks
-      const remaining = selectedData
-        .filter(md => !usedUids.has(md.miner.uid))
-        .sort((a, b) => (b.power / b.cells) - (a.power / a.cells))
-
       const racksByBonus = [...rackSlots].sort((a, b) => b.bonus - a.bonus)
-      for (const md of remaining) {
-        const rack = racksByBonus.find(rs => rs.used + md.cells <= rs.size)
-        if (rack) {
-          rack.slot.miners.push(md.miner)
-          usedUids.add(md.miner.uid)
-          rack.used += md.cells
-        }
-      }
+      rackSlots.forEach((rs, i) => {
+        for (const md of placement[i].miners) rs.slot.miners.push(md.miner)
+        rs.used = placement[i].used
+      })
 
       // 7b. Compare with no-set placement — if ignoring sets gives more power, redo
-      if (bestConfig.some(r => r.is_set && r.set)) {
+      if (priority === 'default' && bestConfig.some(r => r.is_set && r.set)) {
         const withSetPower = this.totalPower
 
         // Save current state
@@ -4634,7 +4963,7 @@ export default {
 
         const noSetPower = this.totalPower
 
-        if (noSetPower <= withSetPower) {
+        if (noSetPower <= withSetPower || (maxPowerGhs !== null && noSetPower > maxPowerGhs)) {
           // With-set was better or equal, restore
           for (let r = 1; r <= 4; r++) {
             this.$set(this.rooms, r, savedRooms[r])

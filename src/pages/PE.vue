@@ -15,17 +15,17 @@
       </div>
 
       <div class="v2-pe-score">
-        <div :class="['v2-pe-score-num', getScoreColorClass()]">{{ rentabilityScore }}</div>
+        <div :class="['v2-pe-score-num', getScoreColorClass()]">{{ eventPlan.score }}</div>
         <div class="v2-pe-score-max">/10</div>
       </div>
       <div class="v2-pe-score-label">{{ t.pe?.rentability_punctuation }}</div>
 
       <div class="v2-pe-ratio-wrap">
-        <div class="v2-pe-ratio-badge">Ratio: {{ rentabilityRatio }}</div>
+        <div class="v2-pe-ratio-badge">Ratio: {{ ratioText }}</div>
         <div class="v2-tooltip v2-pe-ratio-tooltip">
           {{ t.pe?.ratio_line1 || 'Cost / Reward ratio.' }}<br/>
           {{ t.pe?.ratio_line2 || 'Lower is better.' }}<br/><br/>
-          {{ t.pe?.ratio_excellent || 'Below 0.3: excellent' }}<br/>
+          {{ t.pe?.ratio_excellent || '0.33 or less: excellent' }}<br/>
           {{ t.pe?.ratio_bad || 'Above 1.0: not worth it' }}
           <div class="v2-tooltip-arrow-down"></div>
         </div>
@@ -123,7 +123,7 @@
                   v-if="reward.type == 'miner' || reward.type == 'rack'"
                   :src="reward.item?.is_can_be_sold_on_mp ? sellableIconUrl : noSellableIconUrl"
                   :alt="reward.item?.is_can_be_sold_on_mp ? 'sellable' : 'not sellable'"
-                  :title="reward.item?.is_can_be_sold_on_mp ? (t.rooms?.sell_on_rollercoin || 'Sellable') : (t.rooms?.filter_not_sellable || 'Not sellable')"
+                  v-tip="reward.item?.is_can_be_sold_on_mp ? (t.rooms?.sell_on_rollercoin || 'Sellable') : (t.rooms?.filter_not_sellable || 'Not sellable')"
                   class="v2-pe-r-sellable"
                 />
               </td>
@@ -141,6 +141,8 @@
 import '../styles/pe.css'
 import moment from 'moment-timezone'
 import PeData from '../assets/progression.json'
+import { META } from '../lib/meta'
+import { planEvent } from '../lib/progression'
 import sellableIconUrl from '../assets/icons/sellable.svg'
 import noSellableIconUrl from '../assets/icons/no-sellable.svg'
 // Banner mode: 'banner' | 'bg' | '' (none)
@@ -164,9 +166,7 @@ export default {
       bannerMode: BANNER_MODE,
       bannerImg: null,
       calcConfig: { multiplier: 1, discount: 0, buy: 0, buyFinal: 0, boxes: 1.99 },
-      rentabilityScore: 0,
-      rentabilityRatio: 0,
-      recomendedMultiplier: [],
+      maxMultiplier,
       boxesPrices,
       discounts,
       multipliers: mult,
@@ -178,12 +178,26 @@ export default {
   },
   computed: {
     t() { return this.i18n.t },
+    eventPlan() {
+      return planEvent({
+        rewards: PeData.event.rewards,
+        levels: PeData.event.levels_config,
+        k: PeData.multiplier,
+        maxMult: this.maxMultiplier,
+        rate: this.taskPoints.boxes,
+        meta: META
+      })
+    },
+    ratioText() {
+      const r = this.eventPlan.plan?.ratio
+      return Number.isFinite(r) ? r.toFixed(2) : '-'
+    },
     isEventActive() { return moment().isBefore(moment(PeData.event.event.end_date).set({ hour: 15, minute: 0, second: 0 })) },
     eventEndDate() { return moment(PeData.event.event.end_date).format('DD/MM/YYYY') }
   },
   mounted() {
     moment.tz.setDefault("UTC")
-    this.calcRecomend()
+    this.applyRecomended()
     this.loadBanner()
   },
   methods: {
@@ -198,59 +212,21 @@ export default {
         this.bannerImg = mod.default
       } catch { /* file doesn't exist, no banner */ }
     },
-    isRecomended(multiplier) { return this.recomendedMultiplier.includes(multiplier) },
+    isRecomended(multiplier) { return multiplier === this.eventPlan.multiplier },
     getScoreColorClass() {
-      if (this.rentabilityScore == 10) return 'v2-c-accent'
-      if (this.rentabilityScore >= 7) return 'v2-c-success'
-      if (this.rentabilityScore >= 4) return 'v2-c-warning'
+      const s = this.eventPlan.score
+      if (s >= 10) return 'v2-c-accent'
+      if (s >= 7) return 'v2-c-success'
+      if (s >= 5) return 'v2-c-warning'
       return 'v2-c-danger'
     },
-    calcRecomend() {
-      let phXRLT = 0.0384, rewardsXRLT = 0
-      for (let reward of PeData.event.rewards) {
-        switch (reward.type) {
-          case 'money':
-            switch (reward.currency) { case 'RLT': rewardsXRLT += reward.amount / 1e6; break; case 'RST': rewardsXRLT += reward.amount / 4e8; break }
-            continue
-          case 'miner': if (reward.item.power >= 1e6) rewardsXRLT += (reward.item.power / 1e6) * phXRLT; continue
-        }
-      }
-      let rltToBuy = rewardsXRLT * 0.188
-      let rawMultiplier = (rltToBuy * PeData.multiplier) + 1
-      let closest = this.multipliers.reduce((p, c) => Math.abs(c - rawMultiplier) < Math.abs(p - rawMultiplier) ? c : p)
-      this.recomendedMultiplier = [closest]
-      let buy = ((closest - 1) / PeData.multiplier) | 0
-      let buyFinal = Math.round((buy - (buy * (this.calcConfig.discount / 100))) * 100) / 100
-      this.calcConfig = { ...this.calcConfig, buy, buyFinal, multiplier: closest }
-      let ratio = buy / rewardsXRLT
-      this.rentabilityRatio = ratio.toFixed(2)
-      if (ratio <= 0.3) this.rentabilityScore = 10
-      else if (ratio <= 0.35) this.rentabilityScore = 9.5
-      else if (ratio <= 0.4) this.rentabilityScore = 9
-      else if (ratio <= 0.45) this.rentabilityScore = 8.5
-      else if (ratio <= 0.5) this.rentabilityScore = 8
-      else if (ratio <= 0.55) this.rentabilityScore = 7.5
-      else if (ratio <= 0.6) this.rentabilityScore = 7
-      else if (ratio <= 0.7) this.rentabilityScore = 6.5
-      else if (ratio <= 0.75) this.rentabilityScore = 6
-      else if (ratio <= 0.8) this.rentabilityScore = 5.5
-      else if (ratio <= 0.85) this.rentabilityScore = 5
-      else if (ratio <= 0.9) this.rentabilityScore = 4.5
-      else if (ratio <= 0.95) this.rentabilityScore = 4
-      else if (ratio <= 1.0) this.rentabilityScore = 3.5
-      else if (ratio <= 1.1) this.rentabilityScore = 3
-      else if (ratio <= 1.3) this.rentabilityScore = 2.5
-      else if (ratio <= 1.5) this.rentabilityScore = 2
-      else if (ratio <= 1.8) this.rentabilityScore = 1.5
-      else if (ratio <= 2.2) this.rentabilityScore = 1
-      else this.rentabilityScore = 0
-    },
+    applyRecomended() { this.handleCalc('multiplier', this.eventPlan.multiplier) },
     handleCalc(param, value) {
       let { buy, buyFinal, multiplier } = this.calcConfig
       if (param == 'discount') buyFinal = Math.round((buy - (buy * (value / 100))) * 100) / 100
       if (param == 'buy') { buyFinal = Math.round((value - (value * (this.calcConfig.discount / 100))) * 100) / 100; multiplier = parseFloat(((value * PeData.multiplier) + 1).toFixed(1)) }
       if (param == 'multiplier' || multiplier != this.calcConfig.multiplier) {
-        if (multiplier > 100) multiplier = 100
+        if (multiplier > this.maxMultiplier) multiplier = this.maxMultiplier
         let newMult = this.multipliers.filter(m => Number.isInteger(m))
         if (!this.multipliers.some(m => m == multiplier)) newMult.unshift(multiplier)
         this.multipliers = newMult

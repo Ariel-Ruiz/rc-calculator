@@ -2124,6 +2124,99 @@
   opacity: 0.9;
 }
 
+/* Miner catalog (add miners modal) */
+.rooms-add-modal-miners {
+  max-width: 920px;
+  height: 85vh;
+  max-height: 85vh;
+  box-sizing: border-box;
+}
+
+.rooms-add-modal-miners .rooms-add-grid {
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  grid-auto-rows: max-content;
+  min-height: 0;
+}
+
+.rooms-add-modal-miners .rooms-add-card { min-height: 112px; }
+.rooms-add-modal-miners .rooms-add-card-img-area { height: 58px; padding-top: 12px; }
+.rooms-add-modal-miners .rooms-add-card-name { font-size: 0.7em; }
+.rooms-add-modal-miners .rooms-add-card-stats { font-size: 0.65em; }
+
+.rooms-add-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 0.6rem;
+}
+
+.rooms-add-levels .rooms-filter-seg-btn {
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.65em;
+}
+
+.rooms-add-level-icon { height: 11px; width: auto; }
+
+.rooms-add-card-cells {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  font-size: 0.5em;
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+.rooms-add-card-qty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 5px 5px;
+}
+
+.rooms-add-qty-input {
+  width: 44px !important;
+  height: 20px;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+  font-size: 0.7em;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--secondary);
+  border: 1px solid var(--tertiary);
+  border-radius: 3px;
+  box-sizing: border-box;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.rooms-add-qty-input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+
+.rooms-add-empty {
+  grid-column: 1 / -1;
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--text-primary);
+}
+
+.rooms-add-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  flex-shrink: 0;
+}
+
+.rooms-add-pager .rooms-list-btn { font-size: 0.8em; padding: 0.2rem 0.55rem; }
+.rooms-add-pager .rooms-list-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.rooms-add-pager-info { font-size: 0.75em; font-weight: 700; color: var(--text-primary-active); padding: 0 0.3rem; }
+.rooms-add-pager-total { font-size: 0.7em; color: var(--text-primary); margin-left: 0.4rem; }
+
 /* Loading overlay */
 .rooms-loading-overlay {
   position: fixed;

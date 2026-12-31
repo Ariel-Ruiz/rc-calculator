@@ -77,12 +77,15 @@
 <script>
 import '../styles/mergeratios.css'
 import mergesData from '../assets/merges.json'
+import minersData from '../assets/miners.json'
 import partsData from '../assets/parts.json'
 import duckGif from '../assets/duck.gif'
 
 const RARITY_LEVELS = { 1: 'Common', 2: 'Uncommon', 3: 'Rare', 4: 'Epic', 5: 'Legendary' }
 const RARITY_CLASS = { 1: 'common', 2: 'uncommon', 3: 'rare', 4: 'epic', 5: 'legendary' }
 const STORAGE = 'https://storage.googleapis.com/rc-calculator-d20ac.firebasestorage.app/'
+// Storage file names differ from the API image_path, miners.json holds the real ones
+const FILENAMES = new Map(minersData.map(m => [m.id, m.filename]))
 
 export default {
   name: 'MergeRatios',
@@ -262,8 +265,8 @@ export default {
     },
 
     getMinerImg(item) {
-      if (!item.imagePath) return null
-      const filename = item.imagePath.split('/').pop()
+      const filename = FILENAMES.get(item.minerId) || (item.imagePath || '').split('/').pop()
+      if (!filename) return null
       return `${STORAGE}miner/${filename}`
     },
 

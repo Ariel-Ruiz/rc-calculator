@@ -58,7 +58,8 @@ body {
 .v2-profit button,
 .v2-rt button,
 .v2-pe button,
-.v2-burn button {
+.v2-burn button,
+.v2-freon button {
   margin: 0;
   padding: 0;
   background: none;
@@ -532,7 +533,7 @@ h1, h2, h3 {
   opacity: 1;
 }
 
-.v2-sidebar-item.featured img {
+.v2-sidebar-item.featured:not(.active) img {
   filter: brightness(0) invert(0.81) sepia(1) hue-rotate(-28deg) saturate(10) brightness(1);
   animation: v2-icon-glow 2.5s ease-in-out infinite;
 }
@@ -1294,6 +1295,14 @@ button.v2-btn-primary {
   border-right: 1px solid var(--v2-tertiary);
   border-bottom: 1px solid var(--v2-tertiary);
 }
+
+/* v-tip directive */
+.v2-tip { position: fixed; max-width: min(260px, calc(100vw - 16px)); font-family: 'Manrope', system-ui, sans-serif; font-size: 0.75rem; }
+.v2-tip::after { content: ''; position: absolute; left: var(--tip-x, 50%); bottom: -5px; width: 8px; height: 8px; margin-left: -4px; transform: rotate(45deg); background: var(--v2-primary); border: solid var(--v2-tertiary); border-width: 0 1px 1px 0; }
+.v2-tip.is-below::after { bottom: auto; top: -5px; border-width: 1px 0 0 1px; }
+.v2-tip-title { display: block; font-weight: 700; color: var(--v2-text-bright); }
+.v2-tip-row { display: flex; justify-content: space-between; gap: 1.2rem; margin-top: 3px; }
+.v2-tip-val { font-weight: 700; color: var(--v2-text-bright); font-variant-numeric: tabular-nums; }
 
 /* ============================================
    HAMSTERS V2 OVERRIDES

@@ -59,6 +59,7 @@ import statsUpIcon from '../assets/icons/stats-up.svg'
 import energyIcon from '../assets/icons/energy.svg'
 import pcIcon from '../assets/icons/pc.svg'
 import hamsterIcon from '../assets/icons/hamsters.svg'
+import freonIcon from '../assets/icons/freon.svg'
 import marketplaceIcon from '../assets/icons/marketplace.svg'
 import gameIcon from '../assets/icons/game.svg'
 
@@ -78,9 +79,11 @@ export default {
         { to: '/rollertap', routeName: 'Rollertap', icon: hamsterIcon, grid: true, label: nav.rollertap || 'RollerTap' },
         { to: '/current-progression', routeName: 'PE', icon: statsUpIcon, label: nav.progression || 'Progression' },
         { to: '/burning-event', routeName: 'BurningEvent', icon: energyIcon, label: nav.burning || 'Burning' },
-        { to: '/rooms', routeName: 'Rooms', icon: pcIcon, label: nav.rooms || 'Rooms' },
-        { to: '/hamsters', routeName: 'Hamsters', icon: hamsterIcon, label: nav.hamsters || 'Hamsters' },
-        { to: '/marketplace', routeName: 'Marketplace', icon: marketplaceIcon, label: nav.marketplace || 'Marketplace', featured: true },
+        { to: '/rooms', routeName: 'Rooms', icon: pcIcon, label: nav.rooms || 'Rooms', featured: true },
+        { to: '/hamsters', routeName: 'Hamsters', icon: hamsterIcon, label: nav.hamsters || 'Hamsters', featured: true },
+        // --- Freon hidden from nav (WIP). Re-enable when ready: ---
+        // { to: '/freon', routeName: 'Freon', icon: freonIcon, label: nav.freon || 'Freon' },
+        { to: '/marketplace', routeName: 'Marketplace', icon: marketplaceIcon, label: nav.marketplace || 'Marketplace' },
         { to: '#', routeName: null, icon: gameIcon, label: nav.games || 'Games', disabled: true }
       ]
     }
